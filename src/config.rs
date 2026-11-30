@@ -15,7 +15,7 @@ use serde::{Deserialize, Serialize};
 /// Binary name: keychain service (`piekstra.sfi`), config dir, env prefix.
 pub const BIN: &str = "sfi";
 /// Repo, for `info` and `self-update`.
-pub const REPO: &str = "piekstra/sofi-cli";
+pub const REPO: &str = "money-toolbelt/sofi-cli";
 /// The web app's API root. Community-documented, UNVERIFIED-LIVE — see
 /// `docs/api.md` §1.
 pub const API_BASE: &str = "https://www.sofi.com";

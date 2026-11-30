@@ -125,7 +125,7 @@ mod tests {
         let info = CliInfo::new(
             BIN,
             "0.1.0",
-            "https://github.com/piekstra/sofi-cli",
+            "https://github.com/money-toolbelt/sofi-cli",
             AuthInfo {
                 required: true,
                 method: "password".into(),

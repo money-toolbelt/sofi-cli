@@ -196,7 +196,7 @@ $ claude mcp add sofi -- sfi mcp
 ```
 
 **Claude Desktop.** Download `sfi-<version>.mcpb` from the
-[latest release](https://github.com/piekstra/sofi-cli/releases/latest) and
+[latest release](https://github.com/money-toolbelt/sofi-cli/releases/latest) and
 open it. It asks for nothing: the bundled `sfi` reads the session your
 installed `sfi` stored. On macOS the bundled binary is a different program
 to the keychain, so its first call raises a keychain prompt for the
