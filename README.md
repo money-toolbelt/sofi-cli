@@ -1,9 +1,11 @@
 # sofi-cli (`sfi`)
 
 Read-only command-line access to **SoFi Checking & Savings** — the
-household's primary cash accounts — for the money map: cash balances for the
-emergency-fund analysis, YTD interest for 1099-INT reconciliation,
-transactions for spending ingestion, and statements/tax forms at season.
+household's primary cash accounts — and to **SoFi Invest**, the brokerage, for
+the money map: cash balances for the emergency-fund analysis, YTD interest for
+1099-INT reconciliation, transactions for spending ingestion, statements/tax
+forms at season, and brokerage positions and trades for realized gains and
+wash sales.
 
 Conforms to `piekstra-cli` spec v1 (see
 [cli-common](https://github.com/piekstra/cli-common)), so `--json`, exit
@@ -19,7 +21,8 @@ Unofficial; not affiliated with or endorsed by SoFi Technologies, Inc.
 > challenges, account restrictions). Read [`docs/api.md`](docs/api.md) before
 > first use — it records the auth flow, the endpoints, the honest failure
 > modes, and which commands are still **UNVERIFIED-LIVE** (currently:
-> `documents download`, and the transactions date fix awaiting one live read).
+> `documents download`, the transactions date fix awaiting one live read, and
+> the Invest cash-in-lieu and option-exercise rows, read by analogy).
 
 > [!NOTE]
 > **Read-only, enforced in code.** `sfi` never moves money, pays a bill, or
@@ -120,6 +123,10 @@ sfi interest list [--since D] [--until D]      # 1099-INT raw material
 sfi interest ytd [--year YYYY]                 # the year's total so far
 sfi transactions list [--since D] [--until D] [--limit N]
 sfi documents list|download               # statements & tax forms
+sfi invest accounts list                  # Invest accounts (brokerage-account-list/v1)
+sfi invest positions list [--no-lots]     # holdings, options, open lots (position-list/v1)
+sfi invest transactions list [--since D] [--until D] [--limit N] [--type T]...
+                                          # trades, option events, splits (brokerage-transaction-list/v1)
 sfi api GET <PATH>                        # raw read-only passthrough
 sfi mcp [--list-tools]                    # read-only tools for Claude
 sfi self-update | completions <shell> | info
@@ -127,7 +134,18 @@ sfi self-update | completions <shell> | info
 
 Every command takes `--json`, `-v/--verbose`, `-q/--quiet`, and `--no-color`.
 `-a/--account <ID>` (env `SFI_ACCOUNT`) selects one account — checking or
-savings — where that makes sense.
+savings — where that makes sense. The `invest` commands read every Invest
+account of the login and name the account on each row; `-a` is refused there.
+
+`sfi invest` speaks the family brokerage profile, the shapes schwab-cli,
+etrade-cli and fidelity-cli emit, so tax-cli reads SoFi beside them. SoFi's
+activity feed is display text with no opening/closing flag, so `transactions
+list` reads the whole history each time and decides each option trade's effect
+by replaying it; splits and option expiries and assignments come out as
+`RECEIVE_AND_DELIVER` rows (exercises and cash in lieu the same way, read by
+analogy until one is seen live). [`docs/api.md`](docs/api.md) §3.7 has the
+endpoints, how each field is derived, and the traps (a lot service that trails
+the holdings, option contracts re-keyed by a corporate action).
 
 ### Money-map use
 

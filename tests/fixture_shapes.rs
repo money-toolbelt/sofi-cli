@@ -248,6 +248,20 @@ fn check(v: &Value, key: Option<&str>, path: &str) {
                 }
                 // A masked account number is already safe; require the mask.
                 Some("number") => s.starts_with("****"),
+                // SoFi Invest: the clearing account number and the account a
+                // lot names are fixed dummies.
+                Some("apexAccountNumber") | Some("apexAccountId") => s == "TEST1234",
+                Some("account") => s == "1111",
+                Some("approvedBy") | Some("longDescription") => {
+                    s.starts_with("Sample") || s.starts_with("Test")
+                }
+                // A security's name, or the app's own snake_case element
+                // name (`security_icon_row`) in the activity layout.
+                Some("name") => {
+                    s.starts_with("Sample")
+                        || s.starts_with("Test")
+                        || s.bytes().all(|b| b.is_ascii_lowercase() || b == b'_')
+                }
                 Some("mfaToken") => s.starts_with("00000000-"),
                 _ => true,
             };
@@ -277,6 +291,19 @@ fn check(v: &Value, key: Option<&str>, path: &str) {
                 assert!(
                     !s.contains(&marker),
                     "{path}: value contains {marker:?} — never commit a pre-signed URL"
+                );
+            }
+        }
+        Value::Number(n) => {
+            // SoFi Invest's numeric ids are the dummy 1111 or a placeholder 1.
+            if matches!(
+                key,
+                Some("accountId") | Some("primaryUserId") | Some("userId")
+            ) {
+                assert!(
+                    n.as_u64() == Some(1111) || n.as_u64() == Some(1),
+                    "{path}: key `{}` holds a non-synthetic id {n} — see tests/fixtures/README.md",
+                    key.unwrap_or("?")
                 );
             }
         }

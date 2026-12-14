@@ -1,0 +1,2480 @@
+{
+  "page": {
+    "groups": [
+      {
+        "id": "1111-0000-4000-8000-1111",
+        "title": "DECEMBER 14, 2030",
+        "items": [
+          {
+            "id": "1111-0000-4000-8000-1111",
+            "content": {
+              "onTap": {
+                "content": {
+                  "showHandle": true,
+                  "title": {
+                    "alignment": "center",
+                    "content": [
+                      {
+                        "alignment": "center",
+                        "content": {
+                          "themeStyle": "bodyText1",
+                          "content": "Activity details",
+                          "sofi-ui": "text"
+                        },
+                        "sofi-ui": "align"
+                      }
+                    ],
+                    "sofi-ui": "stack"
+                  },
+                  "status": {
+                    "label": "Completed",
+                    "pillType": "POSITIVE"
+                  },
+                  "date": "December 14, 2030",
+                  "amountPrefix": "+$",
+                  "amount": 1.0,
+                  "description": "Sample description",
+                  "details": [
+                    {
+                      "onTap": {
+                        "route": "invest/pacific/tearsheet?symbol=JKL&accountId=1111",
+                        "webRoute": "/account/1111/stock/JKL",
+                        "instrumentation": {
+                          "name": "security_icon_row",
+                          "elementType": "row",
+                          "interactType": "tap"
+                        },
+                        "replaceCurrentRoute": false,
+                        "sofi-ui-action": "route"
+                      },
+                      "content": {
+                        "title": "Name",
+                        "value": {
+                          "mainAxisAlignment": "end",
+                          "crossAxisAlignment": "center",
+                          "content": [
+                            {
+                              "url": "https://www.sofi.com/asset-icons/EQUITY-JKL?format=png",
+                              "iconSize": "32",
+                              "shape": "circular",
+                              "sofi-ui": "network-icon"
+                            },
+                            {
+                              "width": 8.0,
+                              "sofi-ui": "box"
+                            },
+                            {
+                              "content": "JKL",
+                              "sofi-ui": "text"
+                            }
+                          ],
+                          "sofi-ui": "row"
+                        },
+                        "sofi-ui": "standard-row"
+                      },
+                      "sofi-ui": "gesture-detector"
+                    },
+                    {
+                      "sofi-ui": "divider"
+                    },
+                    {
+                      "title": "Account",
+                      "value": {
+                        "content": "Brokerage",
+                        "sofi-ui": "text"
+                      },
+                      "sofi-ui": "standard-row"
+                    },
+                    {
+                      "sofi-ui": "divider"
+                    },
+                    {
+                      "title": "Order type",
+                      "value": {
+                        "content": "Limit",
+                        "sofi-ui": "text"
+                      },
+                      "sofi-ui": "standard-row"
+                    },
+                    {
+                      "sofi-ui": "divider"
+                    },
+                    {
+                      "title": "Quantity",
+                      "value": {
+                        "content": "10",
+                        "sofi-ui": "text"
+                      },
+                      "sofi-ui": "standard-row"
+                    },
+                    {
+                      "sofi-ui": "divider"
+                    },
+                    {
+                      "title": "Market price",
+                      "value": {
+                        "content": "$1.00",
+                        "sofi-ui": "text"
+                      },
+                      "sofi-ui": "standard-row"
+                    },
+                    {
+                      "sofi-ui": "divider"
+                    },
+                    {
+                      "title": "Limit price",
+                      "value": {
+                        "content": "$1.00",
+                        "sofi-ui": "text"
+                      },
+                      "sofi-ui": "standard-row"
+                    },
+                    {
+                      "sofi-ui": "divider"
+                    },
+                    {
+                      "title": "Expiration date",
+                      "value": {
+                        "content": "December 18, 2030",
+                        "sofi-ui": "text"
+                      },
+                      "sofi-ui": "standard-row"
+                    },
+                    {
+                      "sofi-ui": "divider"
+                    },
+                    {
+                      "title": "Total credit",
+                      "subtitle": {
+                        "anchorContent": {
+                          "mainAxisAlignment": "start",
+                          "crossAxisAlignment": "center",
+                          "content": [
+                            {
+                              "themeColor": "secondary",
+                              "content": "Regulatory fees apply",
+                              "sofi-ui": "text"
+                            },
+                            {
+                              "width": 8.0,
+                              "sofi-ui": "box"
+                            },
+                            {
+                              "pacificIcon": "information",
+                              "iconSize": "14px",
+                              "themeColor": "onSurface",
+                              "sofi-ui": "icon"
+                            }
+                          ],
+                          "sofi-ui": "row"
+                        },
+                        "tooltipContent": {
+                          "left": 8.0,
+                          "right": 8.0,
+                          "top": 8.0,
+                          "bottom": 8.0,
+                          "content": [
+                            {
+                              "themeStyle": "headline9",
+                              "content": "Regulatory fees apply",
+                              "sofi-ui": "text"
+                            },
+                            {
+                              "height": 8.0,
+                              "sofi-ui": "box"
+                            },
+                            {
+                              "themeStyle": "subtitle3",
+                              "themeColor": "onSurfaceVariant",
+                              "content": "Some regulatory organizations charge brokerages like SoFi fees for trading. These have been deducted from your proceeds. ",
+                              "sofi-ui": "text"
+                            },
+                            {
+                              "onTap": {
+                                "webInitialUrl": "https://www.sofi.com/wealth/assets/documents/sofi-invest-fee-schedule.pdf",
+                                "sofi-ui-action": "push-native-webview",
+                                "isRootNavigator": true
+                              },
+                              "content": {
+                                "decoration": "underline",
+                                "themeStyle": "subtitle3",
+                                "content": "Learn more",
+                                "fontWeight": "bold",
+                                "sofi-ui": "text"
+                              },
+                              "sofi-ui": "gesture-detector"
+                            },
+                            {
+                              "height": 16.0,
+                              "sofi-ui": "box"
+                            },
+                            {
+                              "left": 8.0,
+                              "content": [
+                                {
+                                  "content": [
+                                    {
+                                      "content": {
+                                        "themeStyle": "subtitle2",
+                                        "themeColor": "secondary",
+                                        "content": "SEC Regulatory Fee",
+                                        "sofi-ui": "text"
+                                      },
+                                      "sofi-ui": "expanded"
+                                    },
+                                    {
+                                      "themeStyle": "subtitle2",
+                                      "themeColor": "secondary",
+                                      "content": "$1.00",
+                                      "sofi-ui": "text"
+                                    }
+                                  ],
+                                  "sofi-ui": "row"
+                                },
+                                {
+                                  "height": 4.0,
+                                  "sofi-ui": "box"
+                                },
+                                {
+                                  "content": [
+                                    {
+                                      "content": {
+                                        "themeStyle": "subtitle2",
+                                        "themeColor": "secondary",
+                                        "content": "Options Regulatory Fee",
+                                        "sofi-ui": "text"
+                                      },
+                                      "sofi-ui": "expanded"
+                                    },
+                                    {
+                                      "themeStyle": "subtitle2",
+                                      "themeColor": "secondary",
+                                      "content": "$1.00",
+                                      "sofi-ui": "text"
+                                    }
+                                  ],
+                                  "sofi-ui": "row"
+                                },
+                                {
+                                  "height": 4.0,
+                                  "sofi-ui": "box"
+                                }
+                              ],
+                              "sofi-ui": "padding"
+                            }
+                          ],
+                          "sofi-ui": "padding"
+                        },
+                        "sofi-ui": "tooltip"
+                      },
+                      "value": "$1.00",
+                      "sofi-ui": "standard-row"
+                    }
+                  ],
+                  "sofi-ui": "transaction-details-screen"
+                },
+                "instrumentation": {
+                  "name": "grouped_list_item",
+                  "elementType": "row",
+                  "interactType": "tap"
+                },
+                "bottomSheetType": "large",
+                "withoutWrapper": true,
+                "sofi-ui-action": "open-bottomsheet"
+              },
+              "content": {
+                "title": "JKL $1.00 Put 12/18 sell",
+                "subtitle": "2 contract at $1.00",
+                "value": {
+                  "themeColor": "positive",
+                  "content": "+$1.00",
+                  "sofi-ui": "text"
+                },
+                "subvalue": "December 14, 2030",
+                "allowCompact": false,
+                "sofi-ui": "standard-row"
+              },
+              "sofi-ui": "gesture-detector"
+            }
+          }
+        ]
+      },
+      {
+        "id": "1111-0000-4000-8000-1111",
+        "title": "DECEMBER 14, 2030",
+        "items": [
+          {
+            "id": "1111-0000-4000-8000-1111",
+            "content": {
+              "onTap": {
+                "content": {
+                  "showHandle": true,
+                  "title": {
+                    "alignment": "center",
+                    "content": [
+                      {
+                        "alignment": "center",
+                        "content": {
+                          "themeStyle": "bodyText1",
+                          "content": "Activity details",
+                          "sofi-ui": "text"
+                        },
+                        "sofi-ui": "align"
+                      }
+                    ],
+                    "sofi-ui": "stack"
+                  },
+                  "status": {
+                    "label": "Completed",
+                    "pillType": "POSITIVE"
+                  },
+                  "date": "December 14, 2030",
+                  "amountPrefix": "-$",
+                  "amount": 1.0,
+                  "description": "Sample description",
+                  "details": [
+                    {
+                      "onTap": {
+                        "route": "invest/pacific/tearsheet?symbol=WQW&accountId=1111",
+                        "webRoute": "/account/1111/stock/WQW",
+                        "instrumentation": {
+                          "name": "security_icon_row",
+                          "elementType": "row",
+                          "interactType": "tap"
+                        },
+                        "replaceCurrentRoute": false,
+                        "sofi-ui-action": "route"
+                      },
+                      "content": {
+                        "title": "Name",
+                        "value": {
+                          "mainAxisAlignment": "end",
+                          "crossAxisAlignment": "center",
+                          "content": [
+                            {
+                              "url": "https://www.sofi.com/asset-icons/EQUITY-WQW?format=png",
+                              "iconSize": "32",
+                              "shape": "circular",
+                              "sofi-ui": "network-icon"
+                            },
+                            {
+                              "width": 8.0,
+                              "sofi-ui": "box"
+                            },
+                            {
+                              "content": "WQW",
+                              "sofi-ui": "text"
+                            }
+                          ],
+                          "sofi-ui": "row"
+                        },
+                        "sofi-ui": "standard-row"
+                      },
+                      "sofi-ui": "gesture-detector"
+                    },
+                    {
+                      "sofi-ui": "divider"
+                    },
+                    {
+                      "title": "Account",
+                      "value": {
+                        "content": "Brokerage",
+                        "sofi-ui": "text"
+                      },
+                      "sofi-ui": "standard-row"
+                    },
+                    {
+                      "sofi-ui": "divider"
+                    },
+                    {
+                      "title": "Order type",
+                      "value": {
+                        "content": "Market",
+                        "sofi-ui": "text"
+                      },
+                      "sofi-ui": "standard-row"
+                    },
+                    {
+                      "sofi-ui": "divider"
+                    },
+                    {
+                      "title": "Quantity",
+                      "value": {
+                        "content": "1",
+                        "sofi-ui": "text"
+                      },
+                      "sofi-ui": "standard-row"
+                    },
+                    {
+                      "sofi-ui": "divider"
+                    },
+                    {
+                      "title": "Market price",
+                      "value": {
+                        "content": "$1.00",
+                        "sofi-ui": "text"
+                      },
+                      "sofi-ui": "standard-row"
+                    }
+                  ],
+                  "sofi-ui": "transaction-details-screen"
+                },
+                "instrumentation": {
+                  "name": "grouped_list_item",
+                  "elementType": "row",
+                  "interactType": "tap"
+                },
+                "bottomSheetType": "large",
+                "withoutWrapper": true,
+                "sofi-ui-action": "open-bottomsheet"
+              },
+              "content": {
+                "title": "WQW market buy",
+                "subtitle": "10 shares at $1.00",
+                "value": {
+                  "content": "-$1.00",
+                  "sofi-ui": "text"
+                },
+                "subvalue": "December 14, 2030",
+                "allowCompact": false,
+                "sofi-ui": "standard-row"
+              },
+              "sofi-ui": "gesture-detector"
+            }
+          }
+        ]
+      },
+      {
+        "id": "1111-0000-4000-8000-1111",
+        "title": "DECEMBER 12, 2030",
+        "items": [
+          {
+            "id": "1111-0000-4000-8000-1111",
+            "content": {
+              "onTap": {
+                "content": {
+                  "showHandle": true,
+                  "title": {
+                    "alignment": "center",
+                    "content": [
+                      {
+                        "alignment": "center",
+                        "content": {
+                          "themeStyle": "bodyText1",
+                          "content": "Activity details",
+                          "sofi-ui": "text"
+                        },
+                        "sofi-ui": "align"
+                      }
+                    ],
+                    "sofi-ui": "stack"
+                  },
+                  "status": {
+                    "label": "Expired",
+                    "pillType": "NEUTRAL"
+                  },
+                  "date": "December 11, 2030",
+                  "amountPrefix": "+$",
+                  "amount": 1.0,
+                  "description": "Sample description",
+                  "details": [
+                    {
+                      "onTap": {
+                        "route": "invest/pacific/tearsheet?symbol=JKL&accountId=1111",
+                        "webRoute": "/account/1111/stock/JKL",
+                        "instrumentation": {
+                          "name": "security_icon_row",
+                          "elementType": "row",
+                          "interactType": "tap"
+                        },
+                        "replaceCurrentRoute": false,
+                        "sofi-ui-action": "route"
+                      },
+                      "content": {
+                        "title": "Name",
+                        "value": {
+                          "mainAxisAlignment": "end",
+                          "crossAxisAlignment": "center",
+                          "content": [
+                            {
+                              "url": "https://www.sofi.com/asset-icons/EQUITY-JKL?format=png",
+                              "iconSize": "32",
+                              "shape": "circular",
+                              "sofi-ui": "network-icon"
+                            },
+                            {
+                              "width": 8.0,
+                              "sofi-ui": "box"
+                            },
+                            {
+                              "content": "JKL",
+                              "sofi-ui": "text"
+                            }
+                          ],
+                          "sofi-ui": "row"
+                        },
+                        "sofi-ui": "standard-row"
+                      },
+                      "sofi-ui": "gesture-detector"
+                    },
+                    {
+                      "sofi-ui": "divider"
+                    },
+                    {
+                      "title": "Account",
+                      "value": {
+                        "content": "Brokerage",
+                        "sofi-ui": "text"
+                      },
+                      "sofi-ui": "standard-row"
+                    }
+                  ],
+                  "sofi-ui": "transaction-details-screen"
+                },
+                "instrumentation": {
+                  "name": "grouped_list_item",
+                  "elementType": "row",
+                  "interactType": "tap"
+                },
+                "bottomSheetType": "large",
+                "withoutWrapper": true,
+                "sofi-ui-action": "open-bottomsheet"
+              },
+              "content": {
+                "title": "JKL $1.00 Put 12/11",
+                "subtitle": "2 contract",
+                "value": {
+                  "themeColor": "onSurfaceSecondary",
+                  "content": "+$1.00",
+                  "sofi-ui": "text"
+                },
+                "subvalue": "Expired",
+                "allowCompact": false,
+                "sofi-ui": "standard-row"
+              },
+              "sofi-ui": "gesture-detector"
+            }
+          }
+        ]
+      },
+      {
+        "id": "1111-0000-4000-8000-1111",
+        "title": "DECEMBER 11, 2030",
+        "items": [
+          {
+            "id": "1111-0000-4000-8000-1111",
+            "content": {
+              "onTap": {
+                "content": {
+                  "showHandle": true,
+                  "title": {
+                    "alignment": "center",
+                    "content": [
+                      {
+                        "alignment": "center",
+                        "content": {
+                          "themeStyle": "bodyText1",
+                          "content": "Activity details",
+                          "sofi-ui": "text"
+                        },
+                        "sofi-ui": "align"
+                      }
+                    ],
+                    "sofi-ui": "stack"
+                  },
+                  "status": {
+                    "label": "Canceled",
+                    "pillType": "NEUTRAL"
+                  },
+                  "date": "December 11, 2030",
+                  "amountPrefix": "+$",
+                  "amount": 1.0,
+                  "description": "Sample description",
+                  "details": [
+                    {
+                      "onTap": {
+                        "route": "invest/pacific/tearsheet?symbol=JKL&accountId=1111",
+                        "webRoute": "/account/1111/stock/JKL",
+                        "instrumentation": {
+                          "name": "security_icon_row",
+                          "elementType": "row",
+                          "interactType": "tap"
+                        },
+                        "replaceCurrentRoute": false,
+                        "sofi-ui-action": "route"
+                      },
+                      "content": {
+                        "title": "Name",
+                        "value": {
+                          "mainAxisAlignment": "end",
+                          "crossAxisAlignment": "center",
+                          "content": [
+                            {
+                              "url": "https://www.sofi.com/asset-icons/EQUITY-JKL?format=png",
+                              "iconSize": "32",
+                              "shape": "circular",
+                              "sofi-ui": "network-icon"
+                            },
+                            {
+                              "width": 8.0,
+                              "sofi-ui": "box"
+                            },
+                            {
+                              "content": "JKL",
+                              "sofi-ui": "text"
+                            }
+                          ],
+                          "sofi-ui": "row"
+                        },
+                        "sofi-ui": "standard-row"
+                      },
+                      "sofi-ui": "gesture-detector"
+                    },
+                    {
+                      "sofi-ui": "divider"
+                    },
+                    {
+                      "title": "Account",
+                      "value": {
+                        "content": "Brokerage",
+                        "sofi-ui": "text"
+                      },
+                      "sofi-ui": "standard-row"
+                    },
+                    {
+                      "sofi-ui": "divider"
+                    },
+                    {
+                      "title": "Order type",
+                      "value": {
+                        "content": "Limit",
+                        "sofi-ui": "text"
+                      },
+                      "sofi-ui": "standard-row"
+                    },
+                    {
+                      "sofi-ui": "divider"
+                    },
+                    {
+                      "title": "Quantity",
+                      "value": {
+                        "content": "10",
+                        "sofi-ui": "text"
+                      },
+                      "sofi-ui": "standard-row"
+                    },
+                    {
+                      "sofi-ui": "divider"
+                    },
+                    {
+                      "title": "Limit price",
+                      "value": {
+                        "content": "$1.00",
+                        "sofi-ui": "text"
+                      },
+                      "sofi-ui": "standard-row"
+                    },
+                    {
+                      "sofi-ui": "divider"
+                    },
+                    {
+                      "title": "Expiration date",
+                      "value": {
+                        "content": "December 18, 2030",
+                        "sofi-ui": "text"
+                      },
+                      "sofi-ui": "standard-row"
+                    }
+                  ],
+                  "sofi-ui": "transaction-details-screen"
+                },
+                "instrumentation": {
+                  "name": "grouped_list_item",
+                  "elementType": "row",
+                  "interactType": "tap"
+                },
+                "bottomSheetType": "large",
+                "withoutWrapper": true,
+                "sofi-ui-action": "open-bottomsheet"
+              },
+              "content": {
+                "title": "JKL $1.00 Put 12/18 sell",
+                "subtitle": "2 contract at $1.00",
+                "value": {
+                  "themeColor": "onSurfaceSecondary",
+                  "content": "+$1.00",
+                  "sofi-ui": "text"
+                },
+                "subvalue": "Canceled",
+                "allowCompact": false,
+                "sofi-ui": "standard-row"
+              },
+              "sofi-ui": "gesture-detector"
+            }
+          }
+        ]
+      },
+      {
+        "id": "1111-0000-4000-8000-1111",
+        "title": "DECEMBER 11, 2030",
+        "items": [
+          {
+            "id": "1111-0000-4000-8000-1111",
+            "content": {
+              "onTap": {
+                "content": {
+                  "showHandle": true,
+                  "title": {
+                    "alignment": "center",
+                    "content": [
+                      {
+                        "alignment": "center",
+                        "content": {
+                          "themeStyle": "bodyText1",
+                          "content": "Activity details",
+                          "sofi-ui": "text"
+                        },
+                        "sofi-ui": "align"
+                      }
+                    ],
+                    "sofi-ui": "stack"
+                  },
+                  "status": {
+                    "label": "Completed",
+                    "pillType": "POSITIVE"
+                  },
+                  "date": "December 11, 2030",
+                  "amountPrefix": "-$",
+                  "amount": 1.0,
+                  "description": "Sample description",
+                  "details": [
+                    {
+                      "onTap": {
+                        "route": "invest/pacific/tearsheet?symbol=GHI&accountId=1111",
+                        "webRoute": "/account/1111/stock/GHI",
+                        "instrumentation": {
+                          "name": "security_icon_row",
+                          "elementType": "row",
+                          "interactType": "tap"
+                        },
+                        "replaceCurrentRoute": false,
+                        "sofi-ui-action": "route"
+                      },
+                      "content": {
+                        "title": "Name",
+                        "value": {
+                          "mainAxisAlignment": "end",
+                          "crossAxisAlignment": "center",
+                          "content": [
+                            {
+                              "url": "https://www.sofi.com/asset-icons/EQUITY-GHI?format=png",
+                              "iconSize": "32",
+                              "shape": "circular",
+                              "sofi-ui": "network-icon"
+                            },
+                            {
+                              "width": 8.0,
+                              "sofi-ui": "box"
+                            },
+                            {
+                              "content": "GHI",
+                              "sofi-ui": "text"
+                            }
+                          ],
+                          "sofi-ui": "row"
+                        },
+                        "sofi-ui": "standard-row"
+                      },
+                      "sofi-ui": "gesture-detector"
+                    },
+                    {
+                      "sofi-ui": "divider"
+                    },
+                    {
+                      "title": "Account",
+                      "value": {
+                        "content": "Brokerage",
+                        "sofi-ui": "text"
+                      },
+                      "sofi-ui": "standard-row"
+                    },
+                    {
+                      "sofi-ui": "divider"
+                    },
+                    {
+                      "title": "Time filled",
+                      "value": {
+                        "content": "10:00 AM ET",
+                        "sofi-ui": "text"
+                      },
+                      "sofi-ui": "standard-row"
+                    },
+                    {
+                      "sofi-ui": "divider"
+                    },
+                    {
+                      "title": "Order type",
+                      "value": {
+                        "content": "Limit",
+                        "sofi-ui": "text"
+                      },
+                      "sofi-ui": "standard-row"
+                    },
+                    {
+                      "sofi-ui": "divider"
+                    },
+                    {
+                      "title": "Quantity",
+                      "value": {
+                        "content": "10",
+                        "sofi-ui": "text"
+                      },
+                      "sofi-ui": "standard-row"
+                    },
+                    {
+                      "sofi-ui": "divider"
+                    },
+                    {
+                      "title": "Market price",
+                      "value": {
+                        "content": "$1.00",
+                        "sofi-ui": "text"
+                      },
+                      "sofi-ui": "standard-row"
+                    },
+                    {
+                      "sofi-ui": "divider"
+                    },
+                    {
+                      "title": "Limit price",
+                      "value": {
+                        "content": "$1.00",
+                        "sofi-ui": "text"
+                      },
+                      "sofi-ui": "standard-row"
+                    },
+                    {
+                      "sofi-ui": "divider"
+                    },
+                    {
+                      "title": "Expiration date",
+                      "value": {
+                        "content": "December 18, 2030",
+                        "sofi-ui": "text"
+                      },
+                      "sofi-ui": "standard-row"
+                    },
+                    {
+                      "sofi-ui": "divider"
+                    },
+                    {
+                      "title": "Total cost",
+                      "subtitle": {
+                        "anchorContent": {
+                          "mainAxisAlignment": "start",
+                          "crossAxisAlignment": "center",
+                          "content": [
+                            {
+                              "themeColor": "secondary",
+                              "content": "Regulatory fees apply",
+                              "sofi-ui": "text"
+                            },
+                            {
+                              "width": 8.0,
+                              "sofi-ui": "box"
+                            },
+                            {
+                              "pacificIcon": "information",
+                              "iconSize": "14px",
+                              "themeColor": "onSurface",
+                              "sofi-ui": "icon"
+                            }
+                          ],
+                          "sofi-ui": "row"
+                        },
+                        "tooltipContent": {
+                          "left": 8.0,
+                          "right": 8.0,
+                          "top": 8.0,
+                          "bottom": 8.0,
+                          "content": [
+                            {
+                              "themeStyle": "headline9",
+                              "content": "Regulatory fees apply",
+                              "sofi-ui": "text"
+                            },
+                            {
+                              "height": 8.0,
+                              "sofi-ui": "box"
+                            },
+                            {
+                              "themeStyle": "subtitle3",
+                              "themeColor": "onSurfaceVariant",
+                              "content": "Some regulatory organizations charge brokerages like SoFi fees for trading. These have been added to your order. ",
+                              "sofi-ui": "text"
+                            },
+                            {
+                              "onTap": {
+                                "webInitialUrl": "https://www.sofi.com/wealth/assets/documents/sofi-invest-fee-schedule.pdf",
+                                "sofi-ui-action": "push-native-webview",
+                                "isRootNavigator": true
+                              },
+                              "content": {
+                                "decoration": "underline",
+                                "themeStyle": "subtitle3",
+                                "content": "Learn more",
+                                "fontWeight": "bold",
+                                "sofi-ui": "text"
+                              },
+                              "sofi-ui": "gesture-detector"
+                            },
+                            {
+                              "height": 16.0,
+                              "sofi-ui": "box"
+                            },
+                            {
+                              "left": 8.0,
+                              "content": [
+                                {
+                                  "content": [
+                                    {
+                                      "content": {
+                                        "themeStyle": "subtitle2",
+                                        "themeColor": "secondary",
+                                        "content": "Options Regulatory Fee",
+                                        "sofi-ui": "text"
+                                      },
+                                      "sofi-ui": "expanded"
+                                    },
+                                    {
+                                      "themeStyle": "subtitle2",
+                                      "themeColor": "secondary",
+                                      "content": "$1.00",
+                                      "sofi-ui": "text"
+                                    }
+                                  ],
+                                  "sofi-ui": "row"
+                                },
+                                {
+                                  "height": 4.0,
+                                  "sofi-ui": "box"
+                                }
+                              ],
+                              "sofi-ui": "padding"
+                            }
+                          ],
+                          "sofi-ui": "padding"
+                        },
+                        "sofi-ui": "tooltip"
+                      },
+                      "value": "$1.00",
+                      "sofi-ui": "standard-row"
+                    },
+                    {
+                      "sofi-ui": "divider"
+                    },
+                    {
+                      "onTap": {
+                        "route": "invest/gains-losses",
+                        "webRoute": "/gains-losses?view=REALIZED&accountId=1111&securityIdentifier=EQUITY-GHI&assetType=option",
+                        "routeArguments": {
+                          "accountId": "1111",
+                          "securityIdentifier": "EQUITY-GHI",
+                          "realization": "realized",
+                          "assetType": "option"
+                        },
+                        "instrumentation": {
+                          "name": "realized_gain_loss",
+                          "elementType": "link",
+                          "interactType": "tap",
+                          "attributes": {
+                            "feature": "gain_loss_center",
+                            "view_name": "order_activity_detail"
+                          }
+                        },
+                        "replaceCurrentRoute": false,
+                        "sofi-ui-action": "route"
+                      },
+                      "content": {
+                        "title": "Realized gain/loss",
+                        "value": {
+                          "pacificIcon": "rowChevron",
+                          "iconSize": "16px",
+                          "sofi-ui": "icon"
+                        },
+                        "sofi-ui": "standard-row"
+                      },
+                      "sofi-ui": "gesture-detector"
+                    }
+                  ],
+                  "sofi-ui": "transaction-details-screen"
+                },
+                "instrumentation": {
+                  "name": "grouped_list_item",
+                  "elementType": "row",
+                  "interactType": "tap"
+                },
+                "bottomSheetType": "large",
+                "withoutWrapper": true,
+                "sofi-ui-action": "open-bottomsheet"
+              },
+              "content": {
+                "title": "GHI $1.00 Put 12/18 buy",
+                "subtitle": "2 contract at $1.00",
+                "value": {
+                  "content": "-$1.00",
+                  "sofi-ui": "text"
+                },
+                "allowCompact": false,
+                "sofi-ui": "standard-row"
+              },
+              "sofi-ui": "gesture-detector"
+            }
+          }
+        ]
+      },
+      {
+        "id": "1111-0000-4000-8000-1111",
+        "title": "DECEMBER 11, 2030",
+        "items": [
+          {
+            "id": "1111-0000-4000-8000-1111",
+            "content": {
+              "onTap": {
+                "content": {
+                  "showHandle": true,
+                  "title": {
+                    "alignment": "center",
+                    "content": [
+                      {
+                        "alignment": "center",
+                        "content": {
+                          "themeStyle": "bodyText1",
+                          "content": "Activity details",
+                          "sofi-ui": "text"
+                        },
+                        "sofi-ui": "align"
+                      }
+                    ],
+                    "sofi-ui": "stack"
+                  },
+                  "status": {
+                    "label": "Completed",
+                    "pillType": "POSITIVE"
+                  },
+                  "date": "December 11, 2030",
+                  "amountPrefix": "+$",
+                  "amount": 1.0,
+                  "description": "Sample description",
+                  "details": [
+                    {
+                      "onTap": {
+                        "route": "invest/pacific/tearsheet?symbol=GHI&accountId=1111",
+                        "webRoute": "/account/1111/stock/GHI",
+                        "instrumentation": {
+                          "name": "security_icon_row",
+                          "elementType": "row",
+                          "interactType": "tap"
+                        },
+                        "replaceCurrentRoute": false,
+                        "sofi-ui-action": "route"
+                      },
+                      "content": {
+                        "title": "Name",
+                        "value": {
+                          "mainAxisAlignment": "end",
+                          "crossAxisAlignment": "center",
+                          "content": [
+                            {
+                              "url": "https://www.sofi.com/asset-icons/EQUITY-GHI?format=png",
+                              "iconSize": "32",
+                              "shape": "circular",
+                              "sofi-ui": "network-icon"
+                            },
+                            {
+                              "width": 8.0,
+                              "sofi-ui": "box"
+                            },
+                            {
+                              "content": "GHI",
+                              "sofi-ui": "text"
+                            }
+                          ],
+                          "sofi-ui": "row"
+                        },
+                        "sofi-ui": "standard-row"
+                      },
+                      "sofi-ui": "gesture-detector"
+                    },
+                    {
+                      "sofi-ui": "divider"
+                    },
+                    {
+                      "title": "Account",
+                      "value": {
+                        "content": "Brokerage",
+                        "sofi-ui": "text"
+                      },
+                      "sofi-ui": "standard-row"
+                    },
+                    {
+                      "sofi-ui": "divider"
+                    },
+                    {
+                      "title": "Time filled",
+                      "value": {
+                        "content": "10:00 AM ET",
+                        "sofi-ui": "text"
+                      },
+                      "sofi-ui": "standard-row"
+                    },
+                    {
+                      "sofi-ui": "divider"
+                    },
+                    {
+                      "title": "Order type",
+                      "value": {
+                        "content": "Limit GTC",
+                        "sofi-ui": "text"
+                      },
+                      "sofi-ui": "standard-row"
+                    },
+                    {
+                      "sofi-ui": "divider"
+                    },
+                    {
+                      "title": "Quantity",
+                      "value": {
+                        "content": "10",
+                        "sofi-ui": "text"
+                      },
+                      "sofi-ui": "standard-row"
+                    },
+                    {
+                      "sofi-ui": "divider"
+                    },
+                    {
+                      "title": "Market price",
+                      "value": {
+                        "content": "$1.00",
+                        "sofi-ui": "text"
+                      },
+                      "sofi-ui": "standard-row"
+                    },
+                    {
+                      "sofi-ui": "divider"
+                    },
+                    {
+                      "title": "Limit price",
+                      "value": {
+                        "content": "$1.00",
+                        "sofi-ui": "text"
+                      },
+                      "sofi-ui": "standard-row"
+                    },
+                    {
+                      "sofi-ui": "divider"
+                    },
+                    {
+                      "title": "Total credit",
+                      "subtitle": {
+                        "anchorContent": {
+                          "mainAxisAlignment": "start",
+                          "crossAxisAlignment": "center",
+                          "content": [
+                            {
+                              "themeColor": "secondary",
+                              "content": "Regulatory fees apply",
+                              "sofi-ui": "text"
+                            },
+                            {
+                              "width": 8.0,
+                              "sofi-ui": "box"
+                            },
+                            {
+                              "pacificIcon": "information",
+                              "iconSize": "14px",
+                              "themeColor": "onSurface",
+                              "sofi-ui": "icon"
+                            }
+                          ],
+                          "sofi-ui": "row"
+                        },
+                        "tooltipContent": {
+                          "left": 8.0,
+                          "right": 8.0,
+                          "top": 8.0,
+                          "bottom": 8.0,
+                          "content": [
+                            {
+                              "themeStyle": "headline9",
+                              "content": "Regulatory fees apply",
+                              "sofi-ui": "text"
+                            },
+                            {
+                              "height": 8.0,
+                              "sofi-ui": "box"
+                            },
+                            {
+                              "themeStyle": "subtitle3",
+                              "themeColor": "onSurfaceVariant",
+                              "content": "Some regulatory organizations charge brokerages like SoFi fees for trading. These have been deducted from your proceeds. ",
+                              "sofi-ui": "text"
+                            },
+                            {
+                              "onTap": {
+                                "webInitialUrl": "https://www.sofi.com/wealth/assets/documents/sofi-invest-fee-schedule.pdf",
+                                "sofi-ui-action": "push-native-webview",
+                                "isRootNavigator": true
+                              },
+                              "content": {
+                                "decoration": "underline",
+                                "themeStyle": "subtitle3",
+                                "content": "Learn more",
+                                "fontWeight": "bold",
+                                "sofi-ui": "text"
+                              },
+                              "sofi-ui": "gesture-detector"
+                            },
+                            {
+                              "height": 16.0,
+                              "sofi-ui": "box"
+                            },
+                            {
+                              "left": 8.0,
+                              "content": [
+                                {
+                                  "content": [
+                                    {
+                                      "content": {
+                                        "themeStyle": "subtitle2",
+                                        "themeColor": "secondary",
+                                        "content": "SEC Regulatory Fee",
+                                        "sofi-ui": "text"
+                                      },
+                                      "sofi-ui": "expanded"
+                                    },
+                                    {
+                                      "themeStyle": "subtitle2",
+                                      "themeColor": "secondary",
+                                      "content": "$1.00",
+                                      "sofi-ui": "text"
+                                    }
+                                  ],
+                                  "sofi-ui": "row"
+                                },
+                                {
+                                  "height": 4.0,
+                                  "sofi-ui": "box"
+                                }
+                              ],
+                              "sofi-ui": "padding"
+                            }
+                          ],
+                          "sofi-ui": "padding"
+                        },
+                        "sofi-ui": "tooltip"
+                      },
+                      "value": "$1.00",
+                      "sofi-ui": "standard-row"
+                    },
+                    {
+                      "sofi-ui": "divider"
+                    },
+                    {
+                      "onTap": {
+                        "route": "invest/gains-losses",
+                        "webRoute": "/gains-losses?view=REALIZED&accountId=1111&securityIdentifier=EQUITY-GHI&assetType=equity",
+                        "routeArguments": {
+                          "accountId": "1111",
+                          "securityIdentifier": "EQUITY-GHI",
+                          "realization": "realized",
+                          "assetType": "equity"
+                        },
+                        "instrumentation": {
+                          "name": "realized_gain_loss",
+                          "elementType": "link",
+                          "interactType": "tap",
+                          "attributes": {
+                            "feature": "gain_loss_center",
+                            "view_name": "order_activity_detail"
+                          }
+                        },
+                        "replaceCurrentRoute": false,
+                        "sofi-ui-action": "route"
+                      },
+                      "content": {
+                        "title": "Realized gain/loss",
+                        "value": {
+                          "pacificIcon": "rowChevron",
+                          "iconSize": "16px",
+                          "sofi-ui": "icon"
+                        },
+                        "sofi-ui": "standard-row"
+                      },
+                      "sofi-ui": "gesture-detector"
+                    }
+                  ],
+                  "sofi-ui": "transaction-details-screen"
+                },
+                "instrumentation": {
+                  "name": "grouped_list_item",
+                  "elementType": "row",
+                  "interactType": "tap"
+                },
+                "bottomSheetType": "large",
+                "withoutWrapper": true,
+                "sofi-ui-action": "open-bottomsheet"
+              },
+              "content": {
+                "title": "GHI limit sell",
+                "subtitle": "10 shares at $1.00",
+                "value": {
+                  "themeColor": "positive",
+                  "content": "+$1.00",
+                  "sofi-ui": "text"
+                },
+                "allowCompact": false,
+                "sofi-ui": "standard-row"
+              },
+              "sofi-ui": "gesture-detector"
+            }
+          }
+        ]
+      },
+      {
+        "id": "1111-0000-4000-8000-1111",
+        "title": "DECEMBER 10, 2030",
+        "items": [
+          {
+            "id": "1111-0000-4000-8000-1111",
+            "content": {
+              "onTap": {
+                "content": {
+                  "showHandle": true,
+                  "title": {
+                    "alignment": "center",
+                    "content": [
+                      {
+                        "alignment": "center",
+                        "content": {
+                          "themeStyle": "bodyText1",
+                          "content": "Activity details",
+                          "sofi-ui": "text"
+                        },
+                        "sofi-ui": "align"
+                      },
+                      {
+                        "alignment": "centerRight",
+                        "content": {
+                          "onTap": {
+                            "webInitialUrl": "https://support.sofi.com/hc/en-us/articles/1111-What-is-a-Security-Lending-Program-",
+                            "rebasePath": false,
+                            "sofi-ui-action": "push-native-webview",
+                            "isRootNavigator": true
+                          },
+                          "content": {
+                            "pacificIcon": "information",
+                            "iconSize": "24px",
+                            "sofi-ui": "icon"
+                          },
+                          "sofi-ui": "gesture-detector"
+                        },
+                        "sofi-ui": "align"
+                      }
+                    ],
+                    "sofi-ui": "stack"
+                  },
+                  "status": {
+                    "label": "Completed",
+                    "pillType": "POSITIVE"
+                  },
+                  "date": "December 9, 2030",
+                  "amountPrefix": "+$",
+                  "amount": 1.0,
+                  "description": "Sample description",
+                  "details": [
+                    {
+                      "title": "From",
+                      "value": {
+                        "content": "SoFi",
+                        "sofi-ui": "text"
+                      },
+                      "sofi-ui": "standard-row"
+                    },
+                    {
+                      "sofi-ui": "divider"
+                    },
+                    {
+                      "title": "To",
+                      "value": {
+                        "content": "Brokerage",
+                        "sofi-ui": "text"
+                      },
+                      "sofi-ui": "standard-row"
+                    }
+                  ],
+                  "sofi-ui": "transaction-details-screen"
+                },
+                "instrumentation": {
+                  "name": "grouped_list_item",
+                  "elementType": "row",
+                  "interactType": "tap"
+                },
+                "bottomSheetType": "large",
+                "withoutWrapper": true,
+                "sofi-ui-action": "open-bottomsheet"
+              },
+              "content": {
+                "title": "Share lending payment",
+                "subtitle": "From SoFi",
+                "value": {
+                  "themeColor": "positive",
+                  "content": "+$1.00",
+                  "sofi-ui": "text"
+                },
+                "allowCompact": false,
+                "sofi-ui": "standard-row"
+              },
+              "sofi-ui": "gesture-detector"
+            }
+          }
+        ]
+      },
+      {
+        "id": "1111-0000-4000-8000-1111",
+        "title": "DECEMBER 9, 2030",
+        "items": [
+          {
+            "id": "1111-0000-4000-8000-1111",
+            "content": {
+              "onTap": {
+                "content": {
+                  "showHandle": true,
+                  "title": {
+                    "alignment": "center",
+                    "content": [
+                      {
+                        "alignment": "center",
+                        "content": {
+                          "themeStyle": "bodyText1",
+                          "content": "Activity details",
+                          "sofi-ui": "text"
+                        },
+                        "sofi-ui": "align"
+                      }
+                    ],
+                    "sofi-ui": "stack"
+                  },
+                  "status": {
+                    "label": "Completed",
+                    "pillType": "POSITIVE"
+                  },
+                  "date": "December 8, 2030",
+                  "amountPrefix": "+$",
+                  "amount": 1.0,
+                  "description": "Sample description",
+                  "details": [
+                    {
+                      "left": 16.0,
+                      "right": 16.0,
+                      "top": 16.0,
+                      "bottom": 16.0,
+                      "content": {
+                        "type": "INFO",
+                        "dismissible": false,
+                        "title": "Why you received new shares",
+                        "message": "These shares were added to your account as part of a stock split. The matching adjustment shows as a separate entry in Activity. A stock split changes how many shares you own, but it doesn't change the overall value of your position.",
+                        "sofi-ui": "banner"
+                      },
+                      "sofi-ui": "padding"
+                    },
+                    {
+                      "onTap": {
+                        "route": "invest/pacific/tearsheet?symbol=GHI&accountId=1111",
+                        "webRoute": "/account/1111/stock/GHI",
+                        "instrumentation": {
+                          "name": "security_icon_row",
+                          "elementType": "row",
+                          "interactType": "tap"
+                        },
+                        "replaceCurrentRoute": false,
+                        "sofi-ui-action": "route"
+                      },
+                      "content": {
+                        "title": "Name",
+                        "value": {
+                          "mainAxisAlignment": "end",
+                          "crossAxisAlignment": "center",
+                          "content": [
+                            {
+                              "url": "https://www.sofi.com/asset-icons/EQUITY-GHI?format=png",
+                              "iconSize": "32",
+                              "shape": "circular",
+                              "sofi-ui": "network-icon"
+                            },
+                            {
+                              "width": 8.0,
+                              "sofi-ui": "box"
+                            },
+                            {
+                              "content": "GHI",
+                              "sofi-ui": "text"
+                            }
+                          ],
+                          "sofi-ui": "row"
+                        },
+                        "sofi-ui": "standard-row"
+                      },
+                      "sofi-ui": "gesture-detector"
+                    },
+                    {
+                      "sofi-ui": "divider"
+                    },
+                    {
+                      "title": "Quantity",
+                      "value": {
+                        "content": "+10",
+                        "sofi-ui": "text"
+                      },
+                      "sofi-ui": "standard-row"
+                    },
+                    {
+                      "sofi-ui": "divider"
+                    },
+                    {
+                      "title": "Account",
+                      "value": {
+                        "content": "Brokerage",
+                        "sofi-ui": "text"
+                      },
+                      "sofi-ui": "standard-row"
+                    }
+                  ],
+                  "sofi-ui": "transaction-details-screen"
+                },
+                "instrumentation": {
+                  "name": "grouped_list_item",
+                  "elementType": "row",
+                  "interactType": "tap"
+                },
+                "bottomSheetType": "large",
+                "withoutWrapper": true,
+                "sofi-ui-action": "open-bottomsheet"
+              },
+              "content": {
+                "title": "Corporate Action",
+                "subtitle": "GHI +10 shares",
+                "value": {
+                  "content": "+$1.00",
+                  "sofi-ui": "text"
+                },
+                "allowCompact": false,
+                "sofi-ui": "standard-row"
+              },
+              "sofi-ui": "gesture-detector"
+            }
+          }
+        ]
+      },
+      {
+        "id": "1111-0000-4000-8000-1111",
+        "title": "DECEMBER 9, 2030",
+        "items": [
+          {
+            "id": "1111-0000-4000-8000-1111",
+            "content": {
+              "onTap": {
+                "content": {
+                  "showHandle": true,
+                  "title": {
+                    "alignment": "center",
+                    "content": [
+                      {
+                        "alignment": "center",
+                        "content": {
+                          "themeStyle": "bodyText1",
+                          "content": "Activity details",
+                          "sofi-ui": "text"
+                        },
+                        "sofi-ui": "align"
+                      }
+                    ],
+                    "sofi-ui": "stack"
+                  },
+                  "status": {
+                    "label": "Completed",
+                    "pillType": "POSITIVE"
+                  },
+                  "date": "December 8, 2030",
+                  "amountPrefix": "+$",
+                  "amount": 1.0,
+                  "description": "Sample description",
+                  "details": [
+                    {
+                      "left": 16.0,
+                      "right": 16.0,
+                      "top": 16.0,
+                      "bottom": 16.0,
+                      "content": {
+                        "type": "INFO",
+                        "dismissible": false,
+                        "title": "Why your shares were removed",
+                        "message": "These shares were removed from your account as part of a stock split. The matching shares show as a separate entry in Activity. A stock split changes how many shares you own, but it doesn't change the overall value of your position. Fractional shares may be paid out as cash.",
+                        "sofi-ui": "banner"
+                      },
+                      "sofi-ui": "padding"
+                    },
+                    {
+                      "title": "Name",
+                      "value": {
+                        "content": "SAMPLE ETF TR",
+                        "sofi-ui": "text"
+                      },
+                      "sofi-ui": "standard-row"
+                    },
+                    {
+                      "sofi-ui": "divider"
+                    },
+                    {
+                      "title": "Quantity",
+                      "value": {
+                        "content": "-10",
+                        "sofi-ui": "text"
+                      },
+                      "sofi-ui": "standard-row"
+                    },
+                    {
+                      "sofi-ui": "divider"
+                    },
+                    {
+                      "title": "Account",
+                      "value": {
+                        "content": "Brokerage",
+                        "sofi-ui": "text"
+                      },
+                      "sofi-ui": "standard-row"
+                    }
+                  ],
+                  "sofi-ui": "transaction-details-screen"
+                },
+                "instrumentation": {
+                  "name": "grouped_list_item",
+                  "elementType": "row",
+                  "interactType": "tap"
+                },
+                "bottomSheetType": "large",
+                "withoutWrapper": true,
+                "sofi-ui-action": "open-bottomsheet"
+              },
+              "content": {
+                "title": "Corporate Action",
+                "subtitle": "SAMPLE ETF TR -10 shares",
+                "value": {
+                  "content": "+$1.00",
+                  "sofi-ui": "text"
+                },
+                "allowCompact": false,
+                "sofi-ui": "standard-row"
+              },
+              "sofi-ui": "gesture-detector"
+            }
+          }
+        ]
+      },
+      {
+        "id": "1111-0000-4000-8000-1111",
+        "title": "DECEMBER 4, 2030",
+        "items": [
+          {
+            "id": "1111-0000-4000-8000-1111",
+            "content": {
+              "onTap": {
+                "content": {
+                  "showHandle": true,
+                  "title": {
+                    "alignment": "center",
+                    "content": [
+                      {
+                        "alignment": "center",
+                        "content": {
+                          "themeStyle": "bodyText1",
+                          "content": "Activity details",
+                          "sofi-ui": "text"
+                        },
+                        "sofi-ui": "align"
+                      }
+                    ],
+                    "sofi-ui": "stack"
+                  },
+                  "status": {
+                    "label": "Completed",
+                    "pillType": "POSITIVE"
+                  },
+                  "date": "December 3, 2030",
+                  "amountPrefix": "+$",
+                  "amount": 1.0,
+                  "description": "Sample description",
+                  "details": [
+                    {
+                      "onTap": {
+                        "route": "invest/pacific/tearsheet?symbol=WQJ&accountId=1111",
+                        "webRoute": "/account/1111/stock/WQJ",
+                        "instrumentation": {
+                          "name": "security_icon_row",
+                          "elementType": "row",
+                          "interactType": "tap"
+                        },
+                        "replaceCurrentRoute": false,
+                        "sofi-ui-action": "route"
+                      },
+                      "content": {
+                        "title": "Name",
+                        "value": {
+                          "mainAxisAlignment": "end",
+                          "crossAxisAlignment": "center",
+                          "content": [
+                            {
+                              "url": "https://www.sofi.com/asset-icons/EQUITY-WQJ?format=png",
+                              "iconSize": "32",
+                              "shape": "circular",
+                              "sofi-ui": "network-icon"
+                            },
+                            {
+                              "width": 8.0,
+                              "sofi-ui": "box"
+                            },
+                            {
+                              "content": "WQJ",
+                              "sofi-ui": "text"
+                            }
+                          ],
+                          "sofi-ui": "row"
+                        },
+                        "sofi-ui": "standard-row"
+                      },
+                      "sofi-ui": "gesture-detector"
+                    },
+                    {
+                      "sofi-ui": "divider"
+                    },
+                    {
+                      "title": "Account",
+                      "value": {
+                        "content": "Brokerage",
+                        "sofi-ui": "text"
+                      },
+                      "sofi-ui": "standard-row"
+                    }
+                  ],
+                  "sofi-ui": "transaction-details-screen"
+                },
+                "instrumentation": {
+                  "name": "grouped_list_item",
+                  "elementType": "row",
+                  "interactType": "tap"
+                },
+                "bottomSheetType": "large",
+                "withoutWrapper": true,
+                "sofi-ui-action": "open-bottomsheet"
+              },
+              "content": {
+                "title": "Dividend",
+                "subtitle": "From WQJ",
+                "value": {
+                  "themeColor": "positive",
+                  "content": "+$1.00",
+                  "sofi-ui": "text"
+                },
+                "allowCompact": false,
+                "sofi-ui": "standard-row"
+              },
+              "sofi-ui": "gesture-detector"
+            }
+          }
+        ]
+      },
+      {
+        "id": "1111-0000-4000-8000-1111",
+        "title": "DECEMBER 1, 2030",
+        "items": [
+          {
+            "id": "1111-0000-4000-8000-1111",
+            "content": {
+              "onTap": {
+                "content": {
+                  "showHandle": true,
+                  "title": {
+                    "alignment": "center",
+                    "content": [
+                      {
+                        "alignment": "center",
+                        "content": {
+                          "themeStyle": "bodyText1",
+                          "content": "Activity details",
+                          "sofi-ui": "text"
+                        },
+                        "sofi-ui": "align"
+                      }
+                    ],
+                    "sofi-ui": "stack"
+                  },
+                  "status": {
+                    "label": "Completed",
+                    "pillType": "POSITIVE"
+                  },
+                  "date": "November 30, 2030",
+                  "amountPrefix": "-$",
+                  "amount": 1.0,
+                  "description": "Sample description",
+                  "details": [
+                    {
+                      "onTap": {
+                        "route": "invest/pacific/tearsheet?symbol=EFG&accountId=1111",
+                        "webRoute": "/account/1111/stock/EFG",
+                        "instrumentation": {
+                          "name": "security_icon_row",
+                          "elementType": "row",
+                          "interactType": "tap"
+                        },
+                        "replaceCurrentRoute": false,
+                        "sofi-ui-action": "route"
+                      },
+                      "content": {
+                        "title": "Name",
+                        "value": {
+                          "mainAxisAlignment": "end",
+                          "crossAxisAlignment": "center",
+                          "content": [
+                            {
+                              "url": "https://www.sofi.com/asset-icons/EQUITY-EFG?format=png",
+                              "iconSize": "32",
+                              "shape": "circular",
+                              "sofi-ui": "network-icon"
+                            },
+                            {
+                              "width": 8.0,
+                              "sofi-ui": "box"
+                            },
+                            {
+                              "content": "EFG",
+                              "sofi-ui": "text"
+                            }
+                          ],
+                          "sofi-ui": "row"
+                        },
+                        "sofi-ui": "standard-row"
+                      },
+                      "sofi-ui": "gesture-detector"
+                    },
+                    {
+                      "sofi-ui": "divider"
+                    },
+                    {
+                      "title": "Account",
+                      "value": {
+                        "content": "Brokerage",
+                        "sofi-ui": "text"
+                      },
+                      "sofi-ui": "standard-row"
+                    },
+                    {
+                      "sofi-ui": "divider"
+                    },
+                    {
+                      "title": "Quantity",
+                      "value": {
+                        "content": "10",
+                        "sofi-ui": "text"
+                      },
+                      "sofi-ui": "standard-row"
+                    },
+                    {
+                      "sofi-ui": "divider"
+                    },
+                    {
+                      "title": "Market price",
+                      "value": {
+                        "content": "$1.00",
+                        "sofi-ui": "text"
+                      },
+                      "sofi-ui": "standard-row"
+                    }
+                  ],
+                  "sofi-ui": "transaction-details-screen"
+                },
+                "instrumentation": {
+                  "name": "grouped_list_item",
+                  "elementType": "row",
+                  "interactType": "tap"
+                },
+                "bottomSheetType": "large",
+                "withoutWrapper": true,
+                "sofi-ui-action": "open-bottomsheet"
+              },
+              "content": {
+                "title": "Dividend Reinvestment",
+                "subtitle": "To EFG",
+                "value": {
+                  "content": "-$1.00",
+                  "sofi-ui": "text"
+                },
+                "allowCompact": false,
+                "sofi-ui": "standard-row"
+              },
+              "sofi-ui": "gesture-detector"
+            }
+          }
+        ]
+      },
+      {
+        "id": "1111-0000-4000-8000-1111",
+        "title": "NOVEMBER 21, 2030",
+        "items": [
+          {
+            "id": "1111-0000-4000-8000-1111",
+            "content": {
+              "onTap": {
+                "content": {
+                  "showHandle": true,
+                  "title": {
+                    "alignment": "center",
+                    "content": [
+                      {
+                        "alignment": "center",
+                        "content": {
+                          "themeStyle": "bodyText1",
+                          "content": "Activity details",
+                          "sofi-ui": "text"
+                        },
+                        "sofi-ui": "align"
+                      }
+                    ],
+                    "sofi-ui": "stack"
+                  },
+                  "status": {
+                    "label": "Completed",
+                    "pillType": "POSITIVE"
+                  },
+                  "date": "November 20, 2030",
+                  "amountPrefix": "-$",
+                  "amount": 1.0,
+                  "description": "Sample description",
+                  "details": [
+                    {
+                      "onTap": {
+                        "route": "invest/pacific/tearsheet?symbol=EFG&accountId=1111",
+                        "webRoute": "/account/1111/stock/EFG",
+                        "instrumentation": {
+                          "name": "security_icon_row",
+                          "elementType": "row",
+                          "interactType": "tap"
+                        },
+                        "replaceCurrentRoute": false,
+                        "sofi-ui-action": "route"
+                      },
+                      "content": {
+                        "title": "Name",
+                        "value": {
+                          "mainAxisAlignment": "end",
+                          "crossAxisAlignment": "center",
+                          "content": [
+                            {
+                              "url": "https://www.sofi.com/asset-icons/EQUITY-EFG?format=png",
+                              "iconSize": "32",
+                              "shape": "circular",
+                              "sofi-ui": "network-icon"
+                            },
+                            {
+                              "width": 8.0,
+                              "sofi-ui": "box"
+                            },
+                            {
+                              "content": "EFG",
+                              "sofi-ui": "text"
+                            }
+                          ],
+                          "sofi-ui": "row"
+                        },
+                        "sofi-ui": "standard-row"
+                      },
+                      "sofi-ui": "gesture-detector"
+                    },
+                    {
+                      "sofi-ui": "divider"
+                    },
+                    {
+                      "title": "Account",
+                      "value": {
+                        "content": "Brokerage",
+                        "sofi-ui": "text"
+                      },
+                      "sofi-ui": "standard-row"
+                    },
+                    {
+                      "sofi-ui": "divider"
+                    },
+                    {
+                      "title": "Order type",
+                      "value": {
+                        "content": "Buy from assignment",
+                        "sofi-ui": "text"
+                      },
+                      "sofi-ui": "standard-row"
+                    },
+                    {
+                      "sofi-ui": "divider"
+                    },
+                    {
+                      "title": "Quantity",
+                      "value": {
+                        "content": "10",
+                        "sofi-ui": "text"
+                      },
+                      "sofi-ui": "standard-row"
+                    },
+                    {
+                      "sofi-ui": "divider"
+                    },
+                    {
+                      "title": "Market price",
+                      "value": {
+                        "content": "$1.00",
+                        "sofi-ui": "text"
+                      },
+                      "sofi-ui": "standard-row"
+                    }
+                  ],
+                  "sofi-ui": "transaction-details-screen"
+                },
+                "instrumentation": {
+                  "name": "grouped_list_item",
+                  "elementType": "row",
+                  "interactType": "tap"
+                },
+                "bottomSheetType": "large",
+                "withoutWrapper": true,
+                "sofi-ui-action": "open-bottomsheet"
+              },
+              "content": {
+                "title": "EFG Assignment buy",
+                "subtitle": "10 shares at $1.00",
+                "value": {
+                  "content": "-$1.00",
+                  "sofi-ui": "text"
+                },
+                "allowCompact": false,
+                "sofi-ui": "standard-row"
+              },
+              "sofi-ui": "gesture-detector"
+            }
+          }
+        ]
+      },
+      {
+        "id": "1111-0000-4000-8000-1111",
+        "title": "NOVEMBER 21, 2030",
+        "items": [
+          {
+            "id": "1111-0000-4000-8000-1111",
+            "content": {
+              "onTap": {
+                "content": {
+                  "showHandle": true,
+                  "title": {
+                    "alignment": "center",
+                    "content": [
+                      {
+                        "alignment": "center",
+                        "content": {
+                          "themeStyle": "bodyText1",
+                          "content": "Activity details",
+                          "sofi-ui": "text"
+                        },
+                        "sofi-ui": "align"
+                      }
+                    ],
+                    "sofi-ui": "stack"
+                  },
+                  "status": {
+                    "label": "Assigned",
+                    "pillType": "POSITIVE"
+                  },
+                  "date": "November 20, 2030",
+                  "amountPrefix": "+$",
+                  "amount": 1.0,
+                  "description": "Sample description",
+                  "details": [
+                    {
+                      "onTap": {
+                        "route": "invest/pacific/tearsheet?symbol=EFG&accountId=1111",
+                        "webRoute": "/account/1111/stock/EFG",
+                        "instrumentation": {
+                          "name": "security_icon_row",
+                          "elementType": "row",
+                          "interactType": "tap"
+                        },
+                        "replaceCurrentRoute": false,
+                        "sofi-ui-action": "route"
+                      },
+                      "content": {
+                        "title": "Name",
+                        "value": {
+                          "mainAxisAlignment": "end",
+                          "crossAxisAlignment": "center",
+                          "content": [
+                            {
+                              "url": "https://www.sofi.com/asset-icons/EQUITY-EFG?format=png",
+                              "iconSize": "32",
+                              "shape": "circular",
+                              "sofi-ui": "network-icon"
+                            },
+                            {
+                              "width": 8.0,
+                              "sofi-ui": "box"
+                            },
+                            {
+                              "content": "EFG",
+                              "sofi-ui": "text"
+                            }
+                          ],
+                          "sofi-ui": "row"
+                        },
+                        "sofi-ui": "standard-row"
+                      },
+                      "sofi-ui": "gesture-detector"
+                    },
+                    {
+                      "sofi-ui": "divider"
+                    },
+                    {
+                      "title": "Account",
+                      "value": {
+                        "content": "Brokerage",
+                        "sofi-ui": "text"
+                      },
+                      "sofi-ui": "standard-row"
+                    },
+                    {
+                      "sofi-ui": "divider"
+                    },
+                    {
+                      "title": "Order type",
+                      "value": {
+                        "content": "Assignment",
+                        "sofi-ui": "text"
+                      },
+                      "sofi-ui": "standard-row"
+                    },
+                    {
+                      "sofi-ui": "divider"
+                    },
+                    {
+                      "title": "Quantity",
+                      "value": {
+                        "content": "10",
+                        "sofi-ui": "text"
+                      },
+                      "sofi-ui": "standard-row"
+                    },
+                    {
+                      "sofi-ui": "divider"
+                    },
+                    {
+                      "title": "Assignment date",
+                      "value": {
+                        "content": "November 20, 2030",
+                        "sofi-ui": "text"
+                      },
+                      "sofi-ui": "standard-row"
+                    }
+                  ],
+                  "sofi-ui": "transaction-details-screen"
+                },
+                "instrumentation": {
+                  "name": "grouped_list_item",
+                  "elementType": "row",
+                  "interactType": "tap"
+                },
+                "bottomSheetType": "large",
+                "withoutWrapper": true,
+                "sofi-ui-action": "open-bottomsheet"
+              },
+              "content": {
+                "title": "EFG $1.00 Put 11/20 Assigned",
+                "subtitle": "2 contracts",
+                "value": {
+                  "content": "+$1.00",
+                  "sofi-ui": "text"
+                },
+                "subvalue": "Assigned",
+                "allowCompact": false,
+                "sofi-ui": "standard-row"
+              },
+              "sofi-ui": "gesture-detector"
+            }
+          }
+        ]
+      },
+      {
+        "id": "1111-0000-4000-8000-1111",
+        "title": "NOVEMBER 17, 2030",
+        "items": [
+          {
+            "id": "1111-0000-4000-8000-1111",
+            "content": {
+              "onTap": {
+                "content": {
+                  "showHandle": true,
+                  "title": {
+                    "alignment": "center",
+                    "content": [
+                      {
+                        "alignment": "center",
+                        "content": {
+                          "themeStyle": "bodyText1",
+                          "content": "Activity details",
+                          "sofi-ui": "text"
+                        },
+                        "sofi-ui": "align"
+                      }
+                    ],
+                    "sofi-ui": "stack"
+                  },
+                  "status": {
+                    "label": "Completed",
+                    "pillType": "POSITIVE"
+                  },
+                  "date": "November 16, 2030",
+                  "amountPrefix": "-$",
+                  "amount": 1.0,
+                  "description": "Sample description",
+                  "details": [
+                    {
+                      "title": "Account",
+                      "value": {
+                        "content": "Brokerage",
+                        "sofi-ui": "text"
+                      },
+                      "sofi-ui": "standard-row"
+                    }
+                  ],
+                  "sofi-ui": "transaction-details-screen"
+                },
+                "instrumentation": {
+                  "name": "grouped_list_item",
+                  "elementType": "row",
+                  "interactType": "tap"
+                },
+                "bottomSheetType": "large",
+                "withoutWrapper": true,
+                "sofi-ui-action": "open-bottomsheet"
+              },
+              "content": {
+                "title": "Margin interest fee",
+                "subtitle": "To BROKERAGE",
+                "value": {
+                  "content": "-$1.00",
+                  "sofi-ui": "text"
+                },
+                "allowCompact": false,
+                "sofi-ui": "standard-row"
+              },
+              "sofi-ui": "gesture-detector"
+            }
+          }
+        ]
+      },
+      {
+        "id": "1111-0000-4000-8000-1111",
+        "title": "NOVEMBER 17, 2030",
+        "items": [
+          {
+            "id": "1111-0000-4000-8000-1111",
+            "content": {
+              "onTap": {
+                "content": {
+                  "showHandle": true,
+                  "title": {
+                    "alignment": "center",
+                    "content": [
+                      {
+                        "alignment": "center",
+                        "content": {
+                          "themeStyle": "bodyText1",
+                          "content": "Activity details",
+                          "sofi-ui": "text"
+                        },
+                        "sofi-ui": "align"
+                      }
+                    ],
+                    "sofi-ui": "stack"
+                  },
+                  "status": {
+                    "label": "Completed",
+                    "pillType": "POSITIVE"
+                  },
+                  "date": "November 16, 2030",
+                  "amountPrefix": "+$",
+                  "amount": 1.0,
+                  "description": "Sample description",
+                  "details": [
+                    {
+                      "title": "Account",
+                      "value": {
+                        "content": "Brokerage",
+                        "sofi-ui": "text"
+                      },
+                      "sofi-ui": "standard-row"
+                    },
+                    {
+                      "sofi-ui": "divider"
+                    },
+                    {
+                      "title": "Description",
+                      "value": {
+                        "left": 12.0,
+                        "right": 0.0,
+                        "top": 0.0,
+                        "bottom": 0.0,
+                        "content": {
+                          "textAlign": "end",
+                          "content": "Cash sweep",
+                          "sofi-ui": "text"
+                        },
+                        "sofi-ui": "padding"
+                      },
+                      "sofi-ui": "standard-row"
+                    }
+                  ],
+                  "sofi-ui": "transaction-details-screen"
+                },
+                "instrumentation": {
+                  "name": "grouped_list_item",
+                  "elementType": "row",
+                  "interactType": "tap"
+                },
+                "bottomSheetType": "large",
+                "withoutWrapper": true,
+                "sofi-ui-action": "open-bottomsheet"
+              },
+              "content": {
+                "title": "Cash sweep payment",
+                "value": {
+                  "themeColor": "positive",
+                  "content": "+$1.00",
+                  "sofi-ui": "text"
+                },
+                "allowCompact": false,
+                "sofi-ui": "standard-row"
+              },
+              "sofi-ui": "gesture-detector"
+            }
+          }
+        ]
+      },
+      {
+        "id": "1111-0000-4000-8000-1111",
+        "title": "AUGUST 6, 2030",
+        "items": [
+          {
+            "id": "1111-0000-4000-8000-1111",
+            "content": {
+              "onTap": {
+                "content": {
+                  "showHandle": true,
+                  "title": {
+                    "alignment": "center",
+                    "content": [
+                      {
+                        "alignment": "center",
+                        "content": {
+                          "themeStyle": "bodyText1",
+                          "content": "Activity details",
+                          "sofi-ui": "text"
+                        },
+                        "sofi-ui": "align"
+                      }
+                    ],
+                    "sofi-ui": "stack"
+                  },
+                  "status": {
+                    "label": "Completed",
+                    "pillType": "POSITIVE"
+                  },
+                  "date": "August 7, 2030",
+                  "amountPrefix": "+$",
+                  "amount": 1.0,
+                  "description": "Sample description",
+                  "details": [
+                    {
+                      "title": "From",
+                      "value": {
+                        "content": "SoFi Savings \u2022 0000",
+                        "sofi-ui": "text"
+                      },
+                      "sofi-ui": "standard-row"
+                    },
+                    {
+                      "sofi-ui": "divider"
+                    },
+                    {
+                      "title": "To",
+                      "value": {
+                        "content": "Brokerage",
+                        "sofi-ui": "text"
+                      },
+                      "sofi-ui": "standard-row"
+                    },
+                    {
+                      "sofi-ui": "divider"
+                    },
+                    {
+                      "title": "Description",
+                      "value": {
+                        "left": 12.0,
+                        "right": 0.0,
+                        "top": 0.0,
+                        "bottom": 0.0,
+                        "content": {
+                          "textAlign": "end",
+                          "content": "Deposit",
+                          "sofi-ui": "text"
+                        },
+                        "sofi-ui": "padding"
+                      },
+                      "sofi-ui": "standard-row"
+                    }
+                  ],
+                  "sofi-ui": "transaction-details-screen"
+                },
+                "instrumentation": {
+                  "name": "grouped_list_item",
+                  "elementType": "row",
+                  "interactType": "tap"
+                },
+                "bottomSheetType": "large",
+                "withoutWrapper": true,
+                "sofi-ui-action": "open-bottomsheet"
+              },
+              "content": {
+                "title": "Deposit",
+                "subtitle": "From SoFi Savings \u2022 0000",
+                "value": {
+                  "themeColor": "positive",
+                  "content": "+$1.00",
+                  "sofi-ui": "text"
+                },
+                "allowCompact": false,
+                "sofi-ui": "standard-row"
+              },
+              "sofi-ui": "gesture-detector"
+            }
+          }
+        ]
+      }
+    ],
+    "sofi-ui": "grouped-list-2"
+  },
+  "nextPage": "/wealth/backend/api/v2/sofi-ui/order-activity-page?accountIds=1111&cursor=0_2030-01-02T12:00:00.000000000_1111_transaction&pageSize=50"
+}

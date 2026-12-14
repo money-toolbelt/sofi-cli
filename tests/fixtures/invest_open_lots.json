@@ -1,0 +1,80 @@
+{
+  "lots": [
+    {
+      "openLotId": "LOT-2",
+      "taxableGainLoss": 482.0,
+      "percentageChange": 1.0,
+      "term": "SHORT",
+      "openDate": "2030-01-02",
+      "costBasis": 1000.0,
+      "value": 1482.0,
+      "avgCost": 100.0,
+      "quantity": 10.0,
+      "account": "1111",
+      "symbol": "XYZ",
+      "securityIdentifierResponse": {
+        "rootSymbol": "XYZ",
+        "securityNameSpace": "EQUITY",
+        "securityIdentifier": "EQUITY-XYZ",
+        "optionType": null
+      },
+      "assetType": "EQUITY",
+      "asOfTimestamp": "2030-01-02T12:00:00.000Z",
+      "lastClosePrice": 1.0,
+      "washSaleAdjustment": 12.35,
+      "flags": null
+    },
+    {
+      "openLotId": "LOT-2",
+      "taxableGainLoss": 5.65,
+      "percentageChange": 1.0,
+      "term": "SHORT",
+      "openDate": "2030-01-03",
+      "costBasis": 12.35,
+      "value": 18.0,
+      "avgCost": 100.0405,
+      "quantity": 0.12345,
+      "account": "1111",
+      "symbol": "XYZ",
+      "securityIdentifierResponse": {
+        "rootSymbol": "XYZ",
+        "securityNameSpace": "EQUITY",
+        "securityIdentifier": "EQUITY-XYZ",
+        "optionType": null
+      },
+      "assetType": "EQUITY",
+      "asOfTimestamp": "2030-01-02T12:00:00.000Z",
+      "lastClosePrice": 1.0,
+      "washSaleAdjustment": 0.0,
+      "flags": null
+    },
+    {
+      "openLotId": "LOT-2",
+      "taxableGainLoss": 30.0,
+      "percentageChange": 1.0,
+      "term": "SHORT",
+      "openDate": "2030-01-04",
+      "costBasis": -150.0,
+      "value": -120.0,
+      "avgCost": 75.0,
+      "quantity": -2.0,
+      "account": "1111",
+      "symbol": "XYZ1",
+      "securityIdentifierResponse": {
+        "rootSymbol": "XYZ1",
+        "securityNameSpace": "OPTION",
+        "securityIdentifier": "OPTION-XYZ1.301220.PUT.100",
+        "optionType": "PUT"
+      },
+      "assetType": "OPTION",
+      "asOfTimestamp": "2030-01-02T12:00:00.000Z",
+      "lastClosePrice": 1.0,
+      "washSaleAdjustment": 0.0,
+      "flags": null
+    }
+  ],
+  "sorting": {
+    "sortBy": "GAIN_LOSS",
+    "sortDirection": "DESC"
+  }
+}

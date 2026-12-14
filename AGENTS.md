@@ -50,6 +50,7 @@ them that way (see "Auth: browser cookie harvest (the supported path)" below).
 | `src/browser.rs` | `auth login --browser` on `pk-cli-browser`: what is read, the confirm read, the GraphQL recipe |
 | `CHANGELOG.md` | what each release changed |
 | `src/commands/*.rs` | one module per command group |
+| `src/invest.rs` | SoFi Invest's JSON and activity text mapped to the family brokerage DTOs, pure; the opening/closing replay |
 | `src/mcp.rs` | `sfi mcp`: the MCP tools over a `Source` seam |
 | `packaging/mcpb/` | the Claude Desktop extension manifest |
 | `tests/cli_surface.rs` | black-box `assert_cmd` surface tests |

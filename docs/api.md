@@ -374,13 +374,155 @@ yet surfaced by a command — reachable via `sfi api GET
   real endpoint is deferred to the first live session (§7). Until then, the
   interest figures come from the accounts endpoint (§3.2) and the transaction
   heuristic (§3.4).
-- **SoFi Invest.** REST per SoFi's blog, but the endpoints are not
-  community-documented (the Invest projects are Selenium DOM automation). Out
-  of scope for a Bank CLI.
 - **Credit card.** SoFi's credit card has its own REST endpoints
   (`/credit-card-aggregator/api/public/v1/overview`, a CSV export at
   `/credit-card-servicing/api/public/v1/transactions/export`), but this CLI is
   for the household's checking + savings and does not read them.
+
+### 3.7 SoFi Invest — `sfi invest …` — **LIVE-VERIFIED 2026-12-14**
+
+The brokerage side, on the family brokerage profile: `brokerage-account-list/v1`,
+`position-list/v1` and `brokerage-transaction-list/v1`, the DTOs schwab-cli defined
+and etrade-cli and fidelity-cli emit. Splits and option events are
+`RECEIVE_AND_DELIVER` rows, as cli-common's PROFILES.md ("Brokerage rows for
+corporate actions") agrees. tax-cli reads all three for its realized-gains replay and
+its cross-broker wash-sale scan.
+
+**How it was found.** On 2026-12-14 the Invest web app (`/wealth/app/…`) was loaded
+in sfi's kept browser profile, signed in by hand, and its requests were recorded by
+method, path, query keys, status and response shape, never by value. Every read below
+is a cookie-only `GET` on `www.sofi.com`. The four session cookies `sfi auth login
+--browser` keeps (§2.4) are enough: the same reads answered `200` JSON from a plain
+HTTP client sending only those four. No CSRF header is needed.
+
+| Read | Endpoint | Query | Answer |
+|---|---|---|---|
+| Accounts | `GET /wealth/backend/api/v1/user/accounts` | none | a bare array, one object per account |
+| Cash | `GET /wealth/backend/api/v2/buying-power` | `accountId` | one object |
+| Holdings | `GET /wealth/backend/api/v1/holdings` | `accountId` (without it, every account together) | `{ assetGroups: [ { categoryType, holdings: [...] } ] }` |
+| Open lots | `GET /wealth/backend/api/v1/performance/unrealized/lots` | `timePeriod=ALL_TIME`, `pageSize`, `pageToken` | `{ lots: [...], sorting, nextPageToken? }` |
+| Activity | `GET /wealth/backend/api/v2/sofi-ui/order-activity-page` | `accountIds`, `presetDateRange=all-time`, `pageSize`, then the `nextPage` path | server-driven UI (below) |
+
+Also seen, not read by `sfi`: `/wealth/backend/v1/json/accounts` (an older account
+list), `/wealth/backend/api/v1/sofi-ui/order-activity` (the activity's first page,
+wrapped in `content.firstPageResponse`), `/wealth/backend/api/v1/performance/realized/lots`
+(closed lots with SoFi's own wash-sale flags; `timePeriod` must not be `ALL_TIME`, it
+answers 400), and `/wealth/backend/api/v1/account/account-figures`.
+
+**Accounts.** Each row: `accountId` (a number), `nickname`, `type{ type, description,
+retirementAccountType }`, `apexAccountNumber` (the clearing account; only its last
+four are output), `open`, `openDate`, `status{ statusCode }`, `totalEquityValue` (a
+float), `retirementAccount`, `marginAgreement`, `productSubtype`. `sfi` writes `type`
+as `MARGIN` when `marginAgreement` is true, else `CASH`, and `registration` from
+`type.type` (`INDIVIDUAL`, …). Cash is `totalCashAmount` of the buying-power read.
+
+**Holdings.** One group per `categoryType` (`EQUITY`, `OPTION`). A holding:
+`assetIdentifier` (`EQUITY-<TICKER>`, `OPTION-<ROOT>.<YYMMDD>.<CALL|PUT>.<strike in
+cents>`), `symbol`, `name`, `quantity` (a decimal string, negative for a written
+option), and `averageCost`, `totalCost`, `currentPrice`, `currentValue`,
+`performance.totalChangeAmount` as `{ amount, currencyCode }`. An option's `symbol`
+is SoFi's own form, `ROOT` padded to six, `YYYYMMDD`, `C`/`P`, the strike over nine
+characters (`"XYZ1  20301220P    1.000"`). `sfi` writes the OCC symbol
+(`XYZ1  301220P00001000`) and keeps SoFi's as `broker_symbol`. A written option's
+`totalCost` is negative: the premium received.
+
+**Open lots.** `openLotId`, `openDate`, `quantity`, `avgCost`, `costBasis`, `value`,
+`taxableGainLoss`, `term`, `account` (the account id, a string), `washSaleAdjustment`,
+and `securityIdentifierResponse.securityIdentifier`, which equals the holding's
+`assetIdentifier`. That is the join. **Trap:** the lot service can trail the holdings:
+a position's lots may sum to less than its quantity, or a position opened the same
+day may have no lot yet. `positions list` then warns `lots-incomplete` and names the
+symbols. The position's own quantity and basis stand.
+
+**Activity.** The feed is **server-driven UI**, not records. Each row is
+`{ id, content: { content: { title, subtitle, value }, onTap: { content: { date,
+status{label}, amount, amountPrefix, details[] } } } }`, grouped by day
+(`page.groups[].title`, `"MARCH 3, 2030"`). Everything is display text:
+
+- `title`: `"<TICKER> market buy"`, `"<TICKER> limit sell"`, `"<ROOT> $12 Put 1/15
+  sell"`, `"<ROOT> $20 Put 3/20 Assigned"`, `"<ROOT> $15 Put 6/19"` (with status
+  `Expired`), `"<TICKER> Assignment buy"`, `"Corporate Action"`, `"Dividend"`,
+  `"Dividend Reinvestment"`, `"Cash sweep payment"`, `"Share lending payment"`,
+  `"Margin interest fee"`, `"Deposit"`, `"Withdrawal"`, `"SoFi Plus bonus deposit"`.
+- `status.label`: `Completed`, `Canceled`, `Expired`, `Assigned`. Only the last three
+  besides `Canceled` are rows; any other label is left out and counted in a
+  `status-unread` warning, never guessed.
+- `details[]`: labelled rows (`Quantity`, `Expiration date` as `"January 17, 2031"`,
+  `Order type`, `Market price`, `Limit price`, `Time filled`, `Name`, `Total
+  credit`/`Total cost`). The regulatory fees (`SEC Regulatory Fee`, `FINRA Trading
+  Activity Fee`, `Options Regulatory Fee`, `Options Clearing Fee`) are rows of the total's
+  tooltip; `sfi` sums them into `fee`.
+- `amount` is an unsigned float; `amountPrefix` (`+$`, `-$`) is its sign. That is the
+  row's net cash, fees already in it.
+- `onTap.content.date` is the row's own day. It can differ from the group's day (a
+  corporate action posted the day after its effective date); `sfi` uses the row's.
+- Paging: `nextPage` is a path on the same endpoint with a `cursor`; the last page has
+  none. `sfi` follows only a path under `/wealth/backend/api/v2/sofi-ui/order-activity-page`.
+
+**What `sfi` derives, since the feed does not say it.**
+
+- *The OCC symbol* of an option row, from its title (root, strike, put or call) and
+  the `Expiration date` detail. An expired or assigned row has no such detail; its
+  title's `M/D` takes the row's year.
+- *Opening or closing.* `transactions list` reads the account's whole history every
+  time and replays it oldest first. An option buy against a written position, or a
+  sale against a held one, is `CLOSING` up to that position and `OPENING` past it; a
+  row that crosses zero is written as two rows (`<id>:close`, `<id>:open`) with the
+  cash and fees shared by quantity. A share buy is `OPENING` and a sale `CLOSING`.
+  The replay is checked by comparing where it ends with the holdings read: share for
+  share, fractional shares included, and contract for contract, apart from the
+  adjusted contracts below.
+- *Splits.* A corporate action is one row per leg: `Name` and a signed `Quantity`
+  (`"+999"`, `"-9,999"`). The old shares' leg can name the issuer instead of the
+  ticker (`"SAMPLE ETF TR"`, where the other leg names the ticker).
+  Such a leg takes the ticker of the day's other leg only when the shares it and its
+  siblings remove are exactly that ticker's position before the day
+  (`symbol_source: "position"`, SoFi's name kept as `broker_name`); otherwise it
+  stays without a symbol, for the consumer to report. Every leg of the day carries
+  `corporate_action_id` `<day>:<ticker>`. SoFi states no ratio, so `split_ratio` is
+  absent. **UNVERIFIED-LIVE:** no cash-in-lieu row has been seen; a `Corporate Action`
+  row with no `Quantity` is written as `cash_in_lieu`.
+- *Option events.* `Expired` is `RECEIVE_AND_DELIVER` / `expiration`, `Assigned` is
+  `assignment`, quantity in contracts, `net_amount` zero. The shares moved are the
+  same day's `"<TICKER> Assignment buy"` (or `sell`), a `TRADE` with `option_event:
+  "assignment"`. **UNVERIFIED-LIVE:** an exercise; `Exercised` and `"<TICKER>
+  Exercise buy"` are read as `exercise` by analogy.
+- *Income and cash.* `Dividend` and `Cash sweep payment` are `DIVIDEND_OR_INTEREST`
+  (`income_kind` `dividend`, `interest`). `Dividend Reinvestment` is a `TRADE` buy,
+  `OPENING` (an acquisition, which matters to a wash-sale scan). `Share lending
+  payment` is `OTHER`. Deposits and bonuses are `CASH_RECEIPT`, withdrawals and
+  margin interest `CASH_DISBURSEMENT`. Each keeps SoFi's title as `activity_type`.
+
+**Trap: adjusted option contracts.** A corporate action re-keys an open option to an
+adjusted root (`XYZ` to `XYZ1` after a reverse split), and the feed has no row for
+it: contracts written before the action are `XYZ` in the history and `XYZ1`
+in the holdings. `transactions list` reads the holdings and warns
+`adjusted-contract`, naming both symbols, whenever a contract the replay leaves open
+is held under such a root with the same expiry, side, strike and quantity. It writes
+no row for the change: PROFILES.md leaves that shape open.
+
+**What is read, and what is refused.** `transactions list` reads every account the
+accounts read lists, closed ones included: a closed account's history outlives its
+balance. `positions list` reads the open ones, and a closed one that still reports
+equity. An accounts row with no `accountId` is left out under `account-unread`; a list
+none of whose rows reads is exit 5, never an empty login. A trade or option event
+whose quantity does not read is written as a cash row and counted under
+`quantity-unread`, since a guessed quantity would misstate every later effect of its
+symbol. `adjusted-contract` carries `account_id`, `symbol` (the history's) and
+`adjusted_symbol` (the holdings') as fields of the warning. A `nextPage` cursor is
+followed only when its path is exactly the activity endpoint's. `-a/--account` is
+refused on `sfi invest` (exit 2); `SFI_ACCOUNT` from the environment is passed over.
+
+**The rows.** `brokerage-transaction-list/v1` rows carry `id`, `date`, `type`,
+`symbol`, signed `quantity`, `price`, `net_amount`, `position_effect`,
+`activity_type`, `broker_activity`, `corporate_action_id`, `option_event`, `fee`,
+`income_kind`, `asset_type`, `underlying`, `expires`, `put_call`, `strike`, `status`
+(always `VALID`), and the account stamp `account_id`, `account_number` (last four),
+`account_type`, `registration`, `is_retirement`. Rows are oldest first; `--limit N`
+keeps the most recent N, and `total` counts every row the window and `--type` matched.
+`position-list/v1` rows carry the same stamp, `symbol`, `asset_type`, `quantity`,
+`average_price`, `cost_basis`, `market_value`, `open_pl`, `day_pl`, `position_type`,
+the contract fields, `broker_symbol`, `security_id` and `lots`.
 
 ## 4. Errors, limits, and lockout
 

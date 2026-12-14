@@ -1,4 +1,4 @@
-//! `sfi` — read-only CLI for SoFi Checking & Savings.
+//! `sfi` — read-only CLI for SoFi Checking & Savings and SoFi Invest.
 //!
 //! Conforms to `piekstra-cli/1` (see `cli-common/DESIGN.md`). This file owns
 //! the clap tree and the exit-code mapping; `client.rs` owns HTTP and the
@@ -13,11 +13,12 @@ mod browser;
 mod client;
 mod commands;
 mod config;
+mod invest;
 mod mcp;
 
 use std::path::PathBuf;
 
-use clap::{CommandFactory, Parser, Subcommand};
+use clap::{CommandFactory, FromArgMatches, Parser, Subcommand};
 use clap_complete::Shell;
 use pk_cli_auth::{LoginArgs, LogoutArgs, SetCredentialArgs};
 use pk_cli_config::ConfigStore;
@@ -27,7 +28,7 @@ use pk_cli_selfupdate::{SelfUpdateArgs, Updater};
 
 use crate::config::{Config, BIN, REPO};
 
-/// Read-only access to SoFi Checking & Savings (conforms to piekstra-cli/1).
+/// Read-only access to SoFi Checking & Savings and SoFi Invest (conforms to piekstra-cli/1).
 ///
 /// Unofficial: SoFi publishes no public member API. See docs/api.md.
 #[derive(Parser, Debug)]
@@ -82,6 +83,13 @@ enum Command {
     /// Statements and tax forms (documents/v1 profile).
     #[command(subcommand)]
     Documents(DocumentsCmd),
+    /// SoFi Invest, the brokerage: accounts, positions and transactions on
+    /// the family brokerage profile.
+    ///
+    /// Reads every Invest account of the login; each row names its account.
+    /// The global -a/--account selects a bank account and is refused here.
+    #[command(subcommand)]
+    Invest(InvestCmd),
     /// Raw read-only API passthrough (GET only).
     Api(ApiArgs),
     /// Update to the latest release from GitHub.
@@ -227,6 +235,56 @@ enum TransactionsCmd {
 }
 
 #[derive(Subcommand, Debug)]
+enum InvestCmd {
+    /// The Invest accounts (brokerage-account-list/v1).
+    #[command(subcommand)]
+    Accounts(InvestAccountsCmd),
+    /// Holdings, options included, with open tax lots (position-list/v1).
+    #[command(subcommand)]
+    Positions(InvestPositionsCmd),
+    /// Trades, option events, splits, income and cash
+    /// (brokerage-transaction-list/v1).
+    #[command(subcommand)]
+    Transactions(InvestTransactionsCmd),
+}
+
+#[derive(Subcommand, Debug)]
+enum InvestAccountsCmd {
+    /// List every Invest account, with its equity and cash.
+    #[command(visible_alias = "ls")]
+    List,
+}
+
+#[derive(Subcommand, Debug)]
+enum InvestPositionsCmd {
+    /// List every holding of every Invest account.
+    #[command(visible_alias = "ls")]
+    List {
+        /// Leave out each position's open tax lots (one read fewer).
+        #[arg(long)]
+        no_lots: bool,
+    },
+}
+
+#[derive(Subcommand, Debug)]
+enum InvestTransactionsCmd {
+    /// List rows in a date range, oldest first.
+    ///
+    /// The whole history is read every time: whether an option trade opens
+    /// or closes is decided by replaying it. --limit keeps the most recent N.
+    #[command(visible_alias = "ls")]
+    List {
+        #[command(flatten)]
+        range: RangeArgs,
+        /// Only rows of this type; repeat for several (TRADE,
+        /// RECEIVE_AND_DELIVER, DIVIDEND_OR_INTEREST, CASH_RECEIPT,
+        /// CASH_DISBURSEMENT, OTHER).
+        #[arg(long = "type", value_name = "TYPE")]
+        types: Vec<String>,
+    },
+}
+
+#[derive(Subcommand, Debug)]
 enum DocumentsCmd {
     /// List statements and tax forms, newest first (document-list/v1).
     #[command(visible_alias = "ls")]
@@ -259,13 +317,17 @@ enum DocumentsCmd {
 }
 
 fn main() {
-    let cli = Cli::parse();
-    if let Err(e) = run(&cli) {
+    let matches = Cli::command().get_matches();
+    let cli = Cli::from_arg_matches(&matches).unwrap_or_else(|e| e.exit());
+    // Where `-a` came from: typed, or the `SFI_ACCOUNT` environment.
+    let account_typed =
+        matches.value_source("account") == Some(clap::parser::ValueSource::CommandLine);
+    if let Err(e) = run(&cli, account_typed) {
         std::process::exit(output::fail(&e, cli.common.json));
     }
 }
 
-fn run(cli: &Cli) -> Result<(), CliError> {
+fn run(cli: &Cli, account_typed: bool) -> Result<(), CliError> {
     // Commands that need neither config, keychain, nor network are answered
     // first, so `--help`, `completions`, and `info` can never prompt or hang.
     match &cli.command {
@@ -296,6 +358,9 @@ fn run(cli: &Cli) -> Result<(), CliError> {
     // Everything checkable without config, keychain, or network is checked
     // here, so bad input fails the same way whether or not the machine has
     // credentials — and never reaches the provider (SPEC v1 §1.2).
+    if matches!(cli.command, Command::Invest(_)) {
+        refuse_account_on_invest(cli.account.as_deref(), account_typed, cli.common.quiet)?;
+    }
     validate(&cli.command)?;
 
     let store = ConfigStore::new(BIN).with_override(cli.config.clone());
@@ -344,6 +409,16 @@ fn run(cli: &Cli) -> Result<(), CliError> {
                     range,
                     kind.as_deref(),
                 ),
+                Command::Invest(InvestCmd::Accounts(InvestAccountsCmd::List)) => {
+                    commands::invest::accounts_list(&ctx)
+                }
+                Command::Invest(InvestCmd::Positions(InvestPositionsCmd::List { no_lots })) => {
+                    commands::invest::positions_list(&ctx, !no_lots)
+                }
+                Command::Invest(InvestCmd::Transactions(InvestTransactionsCmd::List {
+                    range,
+                    types,
+                })) => commands::invest::transactions_list(&ctx, range, types),
                 Command::Api(args) => commands::api::run(&ctx, args),
                 // Handled above.
                 Command::Auth(_)
@@ -375,6 +450,33 @@ fn explicit_account(flag: Option<&str>) -> Option<String> {
 /// Kept in one place, ahead of any config load, so `sfi transactions list
 /// --since 06/30/2026` is a usage error on a machine that has never been
 /// configured — and never reaches the keychain or the provider.
+/// `sfi invest` reads every Invest account; `-a` selects a bank account.
+/// Given on the command line it is refused, so a read the caller meant to
+/// narrow never comes back whole. `SFI_ACCOUNT` from the environment is a
+/// standing bank default, so it is passed over with a note instead.
+fn refuse_account_on_invest(
+    account: Option<&str>,
+    typed: bool,
+    quiet: bool,
+) -> Result<(), CliError> {
+    if account.is_none() {
+        return Ok(());
+    }
+    if !typed {
+        if !quiet {
+            eprintln!(
+                "note: SFI_ACCOUNT selects a bank account; `sfi invest` reads every Invest account"
+            );
+        }
+        return Ok(());
+    }
+    Err(CliError::Usage(
+        "-a/--account selects a bank account; `sfi invest` reads every Invest account and names \
+         the account on each row"
+            .into(),
+    ))
+}
+
 fn validate(command: &Command) -> Result<(), CliError> {
     match command {
         Command::Transactions(TransactionsCmd::List { range })
@@ -389,6 +491,10 @@ fn validate(command: &Command) -> Result<(), CliError> {
             _ => Ok(()),
         },
 
+        Command::Invest(InvestCmd::Transactions(InvestTransactionsCmd::List { range, types })) => {
+            range.validate()?;
+            commands::invest::validate_types(types)
+        }
         Command::Documents(DocumentsCmd::List { range, kind }) => {
             range.validate()?;
             match kind.as_deref() {

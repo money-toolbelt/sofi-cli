@@ -1,0 +1,140 @@
+{
+  "assetGroups": [
+    {
+      "categoryType": "EQUITY",
+      "category": "Sample category",
+      "totalValue": {
+        "amount": "1500.00",
+        "currencyCode": "USD"
+      },
+      "rank": 1,
+      "holdings": [
+        {
+          "assetIdentifier": "EQUITY-XYZ",
+          "assetLogoUrls": {
+            "svg": "https://example.com/logo.svg",
+            "png": "https://example.com/logo.png"
+          },
+          "symbol": "XYZ",
+          "name": "Sample security",
+          "quantity": "10.12345",
+          "averageCost": {
+            "amount": "100.0000",
+            "currencyCode": "USD"
+          },
+          "totalCost": {
+            "amount": "1012.35",
+            "currencyCode": "USD"
+          },
+          "currentPrice": {
+            "amount": "148.20",
+            "currencyCode": "USD"
+          },
+          "currentValue": {
+            "amount": "1500.00",
+            "currencyCode": "USD"
+          },
+          "allocation": "10.00",
+          "rank": 1,
+          "performance": {
+            "dayChangeAmount": {
+              "amount": "1.00",
+              "currencyCode": "USD"
+            },
+            "dayChangePercentage": "1.00",
+            "totalChangeAmount": {
+              "amount": "487.65",
+              "currencyCode": "USD"
+            },
+            "totalChangePercentage": "5.00"
+          }
+        }
+      ]
+    },
+    {
+      "categoryType": "OPTION",
+      "category": "Sample category",
+      "totalValue": {
+        "amount": "-120.00",
+        "currencyCode": "USD"
+      },
+      "rank": 2,
+      "holdings": [
+        {
+          "assetIdentifier": "OPTION-XYZ1.301220.PUT.100",
+          "assetLogoUrls": {
+            "svg": "https://example.com/logo.svg",
+            "png": "https://example.com/logo.png"
+          },
+          "symbol": "XYZ1  20301220P    1.000",
+          "name": "Sample security",
+          "quantity": "-2",
+          "averageCost": {
+            "amount": "-0.75000",
+            "currencyCode": "USD"
+          },
+          "totalCost": {
+            "amount": "-150.00",
+            "currencyCode": "USD"
+          },
+          "currentPrice": {
+            "amount": "0.60",
+            "currencyCode": "USD"
+          },
+          "currentValue": {
+            "amount": "-120.00",
+            "currencyCode": "USD"
+          },
+          "allocation": "10.00",
+          "rank": 1,
+          "performance": {
+            "dayChangeAmount": null,
+            "dayChangePercentage": null,
+            "totalChangeAmount": {
+              "amount": "30.00",
+              "currencyCode": "USD"
+            },
+            "totalChangePercentage": "5.00"
+          }
+        },
+        {
+          "assetIdentifier": "OPTION-ABC.310117.CALL.1250",
+          "assetLogoUrls": {
+            "svg": "https://example.com/logo.svg",
+            "png": "https://example.com/logo.png"
+          },
+          "symbol": "ABC   20310117C   12.500",
+          "name": "Sample security",
+          "quantity": "-1",
+          "averageCost": {
+            "amount": "-1.2000",
+            "currencyCode": "USD"
+          },
+          "totalCost": {
+            "amount": "-120.00",
+            "currencyCode": "USD"
+          },
+          "currentPrice": {
+            "amount": "0.40",
+            "currencyCode": "USD"
+          },
+          "currentValue": {
+            "amount": "-40.00",
+            "currencyCode": "USD"
+          },
+          "allocation": "10.00",
+          "rank": 1,
+          "performance": {
+            "dayChangeAmount": null,
+            "dayChangePercentage": null,
+            "totalChangeAmount": {
+              "amount": "80.00",
+              "currencyCode": "USD"
+            },
+            "totalChangePercentage": "5.00"
+          }
+        }
+      ]
+    }
+  ]
+}

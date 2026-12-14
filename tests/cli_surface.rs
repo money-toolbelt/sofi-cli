@@ -53,6 +53,7 @@ const GROUPS: &[&str] = &[
     "interest",
     "transactions",
     "documents",
+    "invest",
     "api",
     "mcp",
     "self-update",
@@ -107,6 +108,73 @@ fn nested_subcommand_help_renders() {
             .success()
             .stdout(contains("Usage"));
     }
+    for triple in [
+        ["invest", "accounts", "list"],
+        ["invest", "positions", "list"],
+        ["invest", "transactions", "list"],
+    ] {
+        sfi()
+            .args(triple)
+            .arg("--help")
+            .assert()
+            .success()
+            .stdout(contains("Usage"));
+    }
+}
+
+/// `-a` narrows bank reads; on `sfi invest`, which reads every Invest
+/// account, it is refused before any credential read.
+#[test]
+fn invest_refuses_an_explicit_account() {
+    isolated("invest-account")
+        .args(["invest", "positions", "list", "-a", "1111"])
+        .assert()
+        .code(2)
+        .stderr(contains("every Invest account"));
+    // Typed, it is refused even when the environment holds the same value.
+    isolated("invest-account-both")
+        .env("SFI_ACCOUNT", "1111")
+        .args(["invest", "positions", "list", "-a", "1111"])
+        .assert()
+        .code(2)
+        .stderr(contains("every Invest account"));
+}
+
+/// `SFI_ACCOUNT` from the environment is a standing bank default: passed
+/// over with a note, so the read goes on (here to the `--type` check).
+#[test]
+fn invest_passes_over_the_account_environment() {
+    isolated("invest-account-env")
+        .env("SFI_ACCOUNT", "1111")
+        .args(["invest", "transactions", "list", "--type", "BUY", "--json"])
+        .assert()
+        .code(2)
+        .stderr(contains("note: SFI_ACCOUNT"))
+        .stdout(contains("unknown --type"));
+}
+
+/// `--type` and the date range are checked before the config, the keychain
+/// or the network, so a bad value never reaches SoFi.
+#[test]
+fn invest_transactions_refuse_bad_input_before_credentials() {
+    isolated("invest-type")
+        .args(["invest", "transactions", "list", "--type", "BUY", "--json"])
+        .env("SFI_KEYCHAIN_SERVICE", "piekstra.sfi.hermetic-tests")
+        .assert()
+        .code(2)
+        .stdout(contains("unknown --type"));
+    isolated("invest-range")
+        .args([
+            "invest",
+            "transactions",
+            "list",
+            "--since",
+            "2026-12-31",
+            "--until",
+            "2026-01-01",
+        ])
+        .assert()
+        .code(2);
 }
 
 /// The supported login flag is advertised on `auth login --help`.
@@ -305,6 +373,7 @@ fn info_emits_cli_info_dto() {
         "interest",
         "transactions",
         "documents",
+        "invest",
         "api",
         "mcp",
     ] {
