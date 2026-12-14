@@ -19,6 +19,8 @@
   open option, which SoFi's feed has no row for, and names both symbols in its own fields.
   A closed account's history is read too. A trade whose quantity does not read is written as
   a cash row under `quantity-unread`, never as a trade of zero.
+- serde_json 1.0.157 (RUSTSEC-2026-0649, -0650, -0659) and serde 1.0.230, replacing a yanked
+  release.
 - `-a/--account` on `sfi invest` is refused (exit 2): it selects a bank account, and the
   Invest reads cover every Invest account. `SFI_ACCOUNT` from the environment is passed
   over with a note.
