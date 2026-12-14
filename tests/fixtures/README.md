@@ -35,6 +35,24 @@ full citations). Where sources disagreed, the newest was preferred.
 | `login-page-with-challenge-words.html` | Hand-written, not modelled on any capture: a login page whose title is ordinary and whose meta tag, script and body hold a challenge's words. Only a `<title>` may name a bot check (`html_reads_as_edge_block`) |
 | `graphql_error.json` | GraphQL BFF error envelope — a 200 carrying an `errors` array, the auth-expiry shape (docs/api.md §3.4) |
 
+### SoFi Invest — scrubbed live captures (2026-12-14)
+
+The `invest_*.json` files are different from the rows above: their structure
+was copied from live responses recorded on 2026-12-14 (docs/api.md §3.7), with
+every value replaced before the file reached the working tree. Keys, nesting,
+types, null-vs-absent and the sofi-ui layout nodes are the live ones; tickers
+are dummies (`XYZ`, `ABC`, `GHI`, …), ids `1111` and zero UUIDs, the clearing
+account `TEST1234`, every year moved to 2030 or 2031, every dollar figure
+`$1.00` or a round dummy, quantities `10`/`2`, and names `Sample …`.
+
+| File | Captured from |
+| --- | --- |
+| `invest_accounts.json` | `GET /wealth/backend/api/v1/user/accounts` |
+| `invest_buying_power.json` | `GET /wealth/backend/api/v2/buying-power?accountId=` |
+| `invest_holdings.json` | `GET /wealth/backend/api/v1/holdings?accountId=`: one share position, one option under an adjusted root, one plain option |
+| `invest_open_lots.json` | `GET /wealth/backend/api/v1/performance/unrealized/lots`: lots that cover the first two holdings and not the third, the lag `lots-incomplete` reports |
+| `invest_activity.json` | one page of `GET /wealth/backend/api/v2/sofi-ui/order-activity-page`: one row of each kind seen live (option sale and purchase, a canceled order, an expiry, an assignment and its share leg, both legs of a corporate action, market and limit trades, dividend, reinvestment, share lending, margin interest, deposit, sweep) |
+
 ## Value policy
 
 No fixture may carry anything that identifies a real account, person, balance,
@@ -51,6 +69,9 @@ depend on them; values are obvious dummies:
 | Usernames / emails | `user@example.com` |
 | Phone numbers | `+10000000000`, `***0000` |
 | Descriptions / merchants | `Sample …` |
+| Invest account and user ids | `1111` (a lot's `account`: `"1111"`), `1` |
+| Clearing account number | `TEST1234` |
+| Tickers, in symbols and activity text | `XYZ`, `ABC`, … |
 
 Dates, booleans, and enum-ish strings (`CHECKING`, `POSTED`, `COMBINED`,
 `MFA_REQUIRED`, `SMSV1`) are kept realistic — they carry no personal

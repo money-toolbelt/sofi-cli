@@ -1,5 +1,28 @@
 # Changelog
 
+## v0.4.0 — 2026-12-14
+
+- `sfi invest accounts|positions|transactions list` read SoFi Invest, the brokerage, on the
+  family brokerage profile (`brokerage-account-list/v1`, `position-list/v1`,
+  `brokerage-transaction-list/v1`), so tax-cli's realized gains and wash-sale scan see SoFi
+  beside the other brokers. The endpoints were recorded from the Invest web app on
+  2026-12-14 and every read is live-verified; cash in lieu and option exercises, not yet
+  seen live, are read by analogy (UNVERIFIED-LIVE, docs/api.md §3.7).
+- Positions carry options under their OCC symbols, signed quantity, cost basis, market
+  value, the account's type and registration, and each position's open tax lots.
+  `lots-incomplete` warns when SoFi's lots have not caught up with a holding.
+- Transactions carry equity and option trades with side, `OPENING`/`CLOSING`, quantity,
+  price, net amount and fees. SoFi's feed names no effect, so it is read by replaying the
+  account's whole history. Expiries and assignments are `RECEIVE_AND_DELIVER` rows with
+  their share legs marked `option_event`; splits are `split` legs with a shared
+  `corporate_action_id`. `adjusted-contract` warns when a corporate action re-keyed an
+  open option, which SoFi's feed has no row for, and names both symbols in its own fields.
+  A closed account's history is read too. A trade whose quantity does not read is written as
+  a cash row under `quantity-unread`, never as a trade of zero.
+- `-a/--account` on `sfi invest` is refused (exit 2): it selects a bank account, and the
+  Invest reads cover every Invest account. `SFI_ACCOUNT` from the environment is passed
+  over with a note.
+
 ## v0.3.6 — 2026-11-03
 
 Built on cli-common v0.27.0.

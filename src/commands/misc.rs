@@ -24,6 +24,7 @@ pub fn info(json_mode: bool) -> Result<(), CliError> {
             "interest",
             "transactions",
             "documents",
+            "invest",
             "api",
             "mcp",
         ],

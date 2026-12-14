@@ -1,0 +1,88 @@
+[
+  {
+    "accountId": 1111,
+    "nickname": "Sample nickname",
+    "type": {
+      "type": "INDIVIDUAL",
+      "description": "Sample description",
+      "longDescription": "Sample longDescription",
+      "retirementAccountType": false
+    },
+    "apexAccountNumber": "TEST1234",
+    "open": true,
+    "openDate": "2030-01-02",
+    "closedDate": null,
+    "repCode": "TEST",
+    "restrictReasonCode": null,
+    "status": {
+      "effectiveDateTime": "2030-01-02T12:00:00.000Z",
+      "approvedBy": "Sample approvedBy",
+      "statusCode": "COMPLETE",
+      "description": "Sample description"
+    },
+    "strategy": null,
+    "pendingStrategy": null,
+    "signingDocument": {
+      "id": 1111,
+      "displayName": null,
+      "type": "SIGNING",
+      "peregrineId": "00000000-0000-4000-8000-000000000001",
+      "status": "signing_complete",
+      "signedDate": "2030-01-02",
+      "signatures": [
+        {
+          "customer": {
+            "userId": 1,
+            "firstName": "Sample firstName",
+            "lastName": null,
+            "email": "user@example.com"
+          },
+          "signedDate": "2030-01-02"
+        }
+      ]
+    },
+    "latestDocument": {
+      "id": 1111,
+      "displayName": null,
+      "type": "SECURITY_LENDING_AGREEMENT",
+      "peregrineId": "00000000-0000-4000-8000-000000000002",
+      "status": "signing_complete",
+      "signedDate": "2030-01-02",
+      "signatures": [
+        {
+          "customer": {
+            "userId": 1,
+            "firstName": "Sample firstName",
+            "lastName": null,
+            "email": "user@example.com"
+          },
+          "signedDate": "2030-01-02"
+        }
+      ]
+    },
+    "signed": true,
+    "availableToWithdraw": 1000.0,
+    "totalEquityValue": 1000.0,
+    "marketValue": 1000.0,
+    "moveAccountType": null,
+    "cityStateZipVerified": true,
+    "selfDirected": true,
+    "primaryUserId": 1,
+    "adjustedTotalEquityValue": 1000.0,
+    "transfer": false,
+    "funded": true,
+    "hasPreviouslyFunded": true,
+    "jointAccount": false,
+    "retirementAccount": false,
+    "strategyChangeInProgress": false,
+    "tradingHalted": false,
+    "productSubtype": "BROKERAGE",
+    "buildAccountAttemptAccountType": null,
+    "buildAccountAttemptWithCrypto": false,
+    "dripEnabled": true,
+    "dayTrader": false,
+    "dayTraderDate": null,
+    "marginAgreement": true,
+    "leverageEnabled": true
+  }
+]

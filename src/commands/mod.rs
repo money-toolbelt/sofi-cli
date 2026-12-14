@@ -5,6 +5,7 @@ pub mod api;
 pub mod auth;
 pub mod documents;
 pub mod interest;
+pub mod invest;
 pub mod misc;
 pub mod networth;
 pub mod transactions;
