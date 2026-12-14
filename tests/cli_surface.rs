@@ -131,6 +131,26 @@ fn invest_refuses_an_explicit_account() {
         .assert()
         .code(2)
         .stderr(contains("every Invest account"));
+    // Typed, it is refused even when the environment holds the same value.
+    isolated("invest-account-both")
+        .env("SFI_ACCOUNT", "1111")
+        .args(["invest", "positions", "list", "-a", "1111"])
+        .assert()
+        .code(2)
+        .stderr(contains("every Invest account"));
+}
+
+/// `SFI_ACCOUNT` from the environment is a standing bank default: passed
+/// over with a note, so the read goes on (here to the `--type` check).
+#[test]
+fn invest_passes_over_the_account_environment() {
+    isolated("invest-account-env")
+        .env("SFI_ACCOUNT", "1111")
+        .args(["invest", "transactions", "list", "--type", "BUY", "--json"])
+        .assert()
+        .code(2)
+        .stderr(contains("note: SFI_ACCOUNT"))
+        .stdout(contains("unknown --type"));
 }
 
 /// `--type` and the date range are checked before the config, the keychain

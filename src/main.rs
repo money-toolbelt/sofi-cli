@@ -18,7 +18,7 @@ mod mcp;
 
 use std::path::PathBuf;
 
-use clap::{CommandFactory, Parser, Subcommand};
+use clap::{CommandFactory, FromArgMatches, Parser, Subcommand};
 use clap_complete::Shell;
 use pk_cli_auth::{LoginArgs, LogoutArgs, SetCredentialArgs};
 use pk_cli_config::ConfigStore;
@@ -317,13 +317,17 @@ enum DocumentsCmd {
 }
 
 fn main() {
-    let cli = Cli::parse();
-    if let Err(e) = run(&cli) {
+    let matches = Cli::command().get_matches();
+    let cli = Cli::from_arg_matches(&matches).unwrap_or_else(|e| e.exit());
+    // Where `-a` came from: typed, or the `SFI_ACCOUNT` environment.
+    let account_typed =
+        matches.value_source("account") == Some(clap::parser::ValueSource::CommandLine);
+    if let Err(e) = run(&cli, account_typed) {
         std::process::exit(output::fail(&e, cli.common.json));
     }
 }
 
-fn run(cli: &Cli) -> Result<(), CliError> {
+fn run(cli: &Cli, account_typed: bool) -> Result<(), CliError> {
     // Commands that need neither config, keychain, nor network are answered
     // first, so `--help`, `completions`, and `info` can never prompt or hang.
     match &cli.command {
@@ -354,10 +358,10 @@ fn run(cli: &Cli) -> Result<(), CliError> {
     // Everything checkable without config, keychain, or network is checked
     // here, so bad input fails the same way whether or not the machine has
     // credentials — and never reaches the provider (SPEC v1 §1.2).
-    validate(&cli.command)?;
     if matches!(cli.command, Command::Invest(_)) {
-        refuse_account_on_invest(cli.account.as_deref(), cli.common.quiet)?;
+        refuse_account_on_invest(cli.account.as_deref(), account_typed, cli.common.quiet)?;
     }
+    validate(&cli.command)?;
 
     let store = ConfigStore::new(BIN).with_override(cli.config.clone());
 
@@ -450,11 +454,15 @@ fn explicit_account(flag: Option<&str>) -> Option<String> {
 /// Given on the command line it is refused, so a read the caller meant to
 /// narrow never comes back whole. `SFI_ACCOUNT` from the environment is a
 /// standing bank default, so it is passed over with a note instead.
-fn refuse_account_on_invest(account: Option<&str>, quiet: bool) -> Result<(), CliError> {
-    let Some(account) = account else {
+fn refuse_account_on_invest(
+    account: Option<&str>,
+    typed: bool,
+    quiet: bool,
+) -> Result<(), CliError> {
+    if account.is_none() {
         return Ok(());
-    };
-    if std::env::var("SFI_ACCOUNT").ok().as_deref() == Some(account) {
+    }
+    if !typed {
         if !quiet {
             eprintln!(
                 "note: SFI_ACCOUNT selects a bank account; `sfi invest` reads every Invest account"
