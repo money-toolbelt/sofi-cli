@@ -5,7 +5,7 @@ document comes from community reverse-engineering — chiefly two
 browser-extension projects that piggyback on an already-authenticated browser
 session — and **none of it has been confirmed against the live service by this
 project.** Every endpoint below is therefore labelled **UNVERIFIED-LIVE**
-until an owner-present live capture confirms (or corrects) it. Read §6 for the
+until a live capture confirms (or corrects) it. Read §6 for the
 live-smoke plan and §7 for what is deferred.
 
 The convention this file follows (the family's `api.md` discipline):
@@ -319,7 +319,7 @@ the GraphQL BFF.
   list` warn on stderr (unless `--quiet`) when a row they report is still
   undated. The 2026-10-01 confirming read could not run:
   the stored session had lapsed (HTTP 401), and a new login needs the owner.
-  The next owner-present `sfi transactions list --json` should show a `date`
+  The next live `sfi transactions list --json` should show a `date`
   on every row; if one is missing, the stderr warning says so.
 
 - **Request headers:** `content-type: application/json`,
@@ -553,7 +553,7 @@ SoFi's terms discourage automated/programmatic access. This tool is a personal,
 read-only convenience for the account owner's own data, does one login attempt,
 and never places a transfer, payment, or settings change. Using it still
 carries provider-side risk (rate limiting, MFA loops, account restriction)
-that a supported API would not. Treat `auth login` as owner-present-only.
+that a supported API would not. `auth login` needs the owner to sign in; never script it.
 
 ## 6. The first live session — status after 2026-08-24
 
@@ -563,7 +563,7 @@ net-worth, `interest ytd` (via `provider_estimate`), and `documents list`
 
 1. **Transactions (§3.4) — confirm the date fix.** The read answers live
    (since 2026-08-31); the `MMDDYYYY` date parser (2026-10-01) awaits one
-   owner-present read: `sfi transactions list --since <date> --json` should
+   live read: `sfi transactions list --since <date> --json` should
    date every row and print no undated warning. `sfi interest list` and the
    `interest ytd` YTD-vs-projection question (§3.2) both ride on this feed.
 2. **`documents download` (§3.3) — unprobed.** Run `sfi documents download <id>
@@ -586,7 +586,7 @@ confirmed.
 - **Reads: mostly DONE.** accounts, net-worth, `interest ytd`, and `documents
   list` are LIVE-VERIFIED 2026-08-24 (§3.2, §3.3); transactions answer live
   (§3.4, 2026-08-31). **Remaining:** the transactions date fix needs one
-  owner-present read to confirm (§3.4), and `documents download` is unprobed.
+  live read to confirm (§3.4), and `documents download` is unprobed.
 - **`interest ytd`: YTD-so-far vs full-year projection (open).** LIVE the
   provider's `estimatedInterestThisYear` is reported as-is (`source:
   provider_estimate`); which of the two it means is unresolved (§3.2). The

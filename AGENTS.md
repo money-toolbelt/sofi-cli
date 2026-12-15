@@ -102,8 +102,8 @@ There is nothing to script. So `sfi auth login --browser` opens a real Chrome,
 the **owner** signs in by hand, and the CLI reads the session cookies over the
 DevTools protocol and stores them in the keychain (`session`).
 
-- **Owner-present only, and a live login costs an SMS code.** Never run
-  `auth login --browser` from automation; it needs a human at the keyboard.
+- **The owner signs in, and a live login costs an SMS code.** Never run
+  `auth login --browser` from automation; the owner signs in and types the code.
 - **A login flag the browser branch does not read conflicts with `--browser`**,
   so it is refused (exit 2), not ignored. The test
   `every_login_flag_the_browser_branch_does_not_read_is_refused` holds a new flag
